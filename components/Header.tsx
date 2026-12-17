@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, UserRound, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { SearchButton } from "./SearchDialog";
 import { guideLinks, siteConfig, toolLinks, type NavLink } from "@/lib/site-config";
 
 function initials(name: string) {
@@ -128,6 +129,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <AuthorBox />
+          <SearchButton />
           <ThemeToggle />
           <button
             type="button"

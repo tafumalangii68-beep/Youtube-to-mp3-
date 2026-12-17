@@ -3,6 +3,7 @@ import { PageHero } from "@/components/PageHero";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { QuestionIllustration } from "@/components/illustrations";
+import { FaqHashOpener } from "@/components/FaqHashOpener";
 import { faqPageFaqs } from "@/lib/faqs";
 import { faqSchema, pageMetadata } from "@/lib/seo";
 
@@ -16,6 +17,7 @@ export default function Page() {
   return (
     <>
       <JsonLd data={faqSchema(faqPageFaqs.flatMap((c) => c.items))} />
+      <FaqHashOpener />
       <PageHero
         crumbs={[{ label: "FAQ", href: "/faq" }]}
         title="Frequently Asked Questions"

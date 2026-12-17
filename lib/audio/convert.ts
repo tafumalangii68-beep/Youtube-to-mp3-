@@ -1,6 +1,14 @@
 import type { EncodeMessage, EncodeRequest } from "./encoder.worker";
 
-export type OutputFormat = "mp3" | "wav";
+export type OutputFormat = "mp3" | "wav" | "ogg";
+
+export const FORMAT_LABELS: Record<OutputFormat, string> = {
+  mp3: "MP3",
+  wav: "WAV (uncompressed)",
+  ogg: "OGG (Opus)",
+};
+
+export const MIME_TYPES: Record<OutputFormat, string> = { mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg" };
 
 export const BITRATES = [320, 256, 192, 160, 128, 96, 64, 32] as const;
 
@@ -111,9 +119,63 @@ export function computePeaks(buffer: AudioBuffer, bars: number): number[] {
   return peaks.map((p) => Math.max(0.06, p / top));
 }
 
-export function encodeAudio(
+/** Copies the channels to encode, optionally down-mixing to mono. MP3 is limited to 2 channels. */
+function prepareChannels(buffer: AudioBuffer, format: OutputFormat, mono: boolean): Float32Array[] {
+  const n = buffer.numberOfChannels;
+  if (mono && n > 1) {
+    const out = new Float32Array(buffer.length);
+    for (let c = 0; c < n; c++) {
+      const data = buffer.getChannelData(c);
+      for (let i = 0; i < out.length; i++) out[i] += data[i] / n;
+    }
+    return [out];
+  }
+  const count = format === "wav" ? n : Math.min(2, n);
+  return Array.from({ length: count }, (_, c) => buffer.getChannelData(c).slice());
+}
+
+export type EncodeOptions = { mono?: boolean; signal?: AbortSignal };
+
+export async function encodeAudio(
   buffer: AudioBuffer,
   format: OutputFormat,
+  bitrate: number,
+  onProgress: (value: number) => void,
+  options: EncodeOptions = {},
+): Promise<Blob> {
+  const channels = prepareChannels(buffer, format, options.mono ?? false);
+  if (format === "ogg") {
+    const { encodeOggOpus } = await import("./ogg");
+    return encodeOggOpus(channels, buffer.sampleRate, bitrate, onProgress, options.signal);
+  }
+  return encodeInWorker(channels, buffer.sampleRate, format, bitrate, onProgress, options.signal);
+}
+
+/** Joins decoded files end-to-end (with optional silence between them) into one buffer. */
+export function concatBuffers(buffers: AudioBuffer[], gapSeconds = 0): AudioBuffer {
+  const sampleRate = buffers[0].sampleRate;
+  const channels = Math.min(2, Math.max(...buffers.map((b) => b.numberOfChannels)));
+  const gap = Math.round(gapSeconds * sampleRate);
+  const lengths = buffers.map((b) => Math.round((b.length * sampleRate) / b.sampleRate));
+  const total = lengths.reduce((a, l) => a + l, 0) + gap * (buffers.length - 1);
+  const out = new AudioBuffer({ length: Math.max(1, total), numberOfChannels: channels, sampleRate });
+  for (let c = 0; c < channels; c++) {
+    const target = out.getChannelData(c);
+    let offset = 0;
+    buffers.forEach((b, i) => {
+      if (b.sampleRate !== sampleRate) throw new Error("All files must be decoded at the same sample rate.");
+      // Mono sources are copied to both output channels.
+      target.set(b.getChannelData(Math.min(c, b.numberOfChannels - 1)), offset);
+      offset += lengths[i] + gap;
+    });
+  }
+  return out;
+}
+
+function encodeInWorker(
+  channels: Float32Array[],
+  sampleRate: number,
+  format: "mp3" | "wav",
   bitrate: number,
   onProgress: (value: number) => void,
   signal?: AbortSignal,
@@ -143,11 +205,7 @@ export function encodeAudio(
       reject(new Error(e.message || "The encoder crashed."));
     };
 
-    const channelCount = format === "mp3" ? Math.min(2, buffer.numberOfChannels) : buffer.numberOfChannels;
-    const channels: Float32Array[] = [];
-    for (let c = 0; c < channelCount; c++) channels.push(buffer.getChannelData(c).slice());
-
-    const request: EncodeRequest = { format, bitrate, sampleRate: buffer.sampleRate, channels };
+    const request: EncodeRequest = { format, bitrate, sampleRate, channels };
     worker.postMessage(request, channels.map((c) => c.buffer as ArrayBuffer));
   });
 }

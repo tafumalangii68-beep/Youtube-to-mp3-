@@ -13,6 +13,7 @@ export function ToolPage({
   intro,
   illustration,
   converter,
+  tool,
   howTitle,
   steps,
   content,
@@ -23,7 +24,9 @@ export function ToolPage({
   title: string;
   intro: string;
   illustration: React.ReactNode;
-  converter: ConverterProps;
+  converter?: ConverterProps;
+  /** Custom tool UI to render instead of the standard converter. */
+  tool?: React.ReactNode;
   howTitle: string;
   steps: Step[];
   content: React.ReactNode;
@@ -34,7 +37,7 @@ export function ToolPage({
       <JsonLd data={[webAppSchema(title, intro, path), faqSchema(faqs)]} />
       <PageHero crumbs={[{ label, href: path }]} title={title} intro={<p>{intro}</p>} illustration={illustration} />
       <div className="container-site -mt-2 pt-8">
-        <Converter compact {...converter} />
+        {tool ?? <Converter compact {...converter} />}
       </div>
       <HowItWorks title={howTitle} subtitle="It takes less than a minute — no software, no account." steps={steps} />
       <section className="container-site">

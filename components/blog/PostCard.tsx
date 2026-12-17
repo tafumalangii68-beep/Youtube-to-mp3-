@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, Headphones, Mic, Video } from "lucide-react";
+import { ArrowRight, AudioWaveform, Calendar, Clock, Headphones, Mic, Video } from "lucide-react";
 import { formatDate, readingMinutes, type Post } from "@/lib/blog";
 
-const icons = { video: Video, headphones: Headphones, mic: Mic };
+const icons = { video: Video, headphones: Headphones, mic: Mic, waves: AudioWaveform };
 const gradients = {
   video: "from-[#e8844a] to-ember",
   headphones: "from-brown to-choco",
   mic: "from-[#9b9d5c] to-olive",
+  waves: "from-[#d1573a] to-[#a83a22]",
 };
 
 export function PostCover({ post, className = "" }: { post: Post; className?: string }) {

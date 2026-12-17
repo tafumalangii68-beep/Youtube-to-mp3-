@@ -8,6 +8,7 @@ import {
   ALL_INPUT_EXTENSIONS,
   BITRATES,
   BITRATE_LABELS,
+  FORMAT_LABELS,
   baseName,
   computePeaks,
   decodeAudioFile,
@@ -22,7 +23,17 @@ import { siteConfig } from "@/lib/site-config";
 
 type Status = "idle" | "ready" | "decoding" | "encoding" | "done" | "error";
 
-type Result = { url: string; name: string; size: number; duration: number; peaks: number[]; format: OutputFormat; bitrate: number };
+type Result = {
+  url: string;
+  name: string;
+  size: number;
+  originalSize: number;
+  duration: number;
+  peaks: number[];
+  format: OutputFormat;
+  bitrate: number;
+  mono: boolean;
+};
 
 export type ConverterProps = {
   /** Lower-case extensions accepted by this converter. */
@@ -33,6 +44,12 @@ export type ConverterProps = {
   formats?: OutputFormat[];
   defaultFormat?: OutputFormat;
   showYoutubeTab?: boolean;
+  /** Show the Stereo/Mono selector. */
+  showChannels?: boolean;
+  defaultMono?: boolean;
+  defaultBitrate?: number;
+  /** Show how much smaller the output is than the input. */
+  showSavings?: boolean;
   /** Compact layout (used on tool pages). */
   compact?: boolean;
 };
@@ -45,6 +62,10 @@ export function Converter({
   formats = ["mp3", "wav"],
   defaultFormat = "mp3",
   showYoutubeTab = false,
+  showChannels = false,
+  defaultMono = false,
+  defaultBitrate = 320,
+  showSavings = false,
   compact = false,
 }: ConverterProps) {
   const ids = useId();
@@ -58,7 +79,8 @@ export function Converter({
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [format, setFormat] = useState<OutputFormat>(defaultFormat);
-  const [bitrate, setBitrate] = useState(320);
+  const [bitrate, setBitrate] = useState(defaultBitrate);
+  const [mono, setMono] = useState(defaultMono);
   const [outName, setOutName] = useState("my-audio");
   const [result, setResult] = useState<Result | null>(null);
 
@@ -105,9 +127,9 @@ export function Converter({
       if (controller.signal.aborted) return;
       setStatus("encoding");
       const peaks = computePeaks(audio, 72);
-      const blob = await encodeAudio(audio, format, bitrate, setProgress, controller.signal);
+      const blob = await encodeAudio(audio, format, bitrate, setProgress, { mono, signal: controller.signal });
       const name = `${sanitizeFileName(outName)}.${format}`;
-      setResult({ url: URL.createObjectURL(blob), name, size: blob.size, duration: audio.duration, peaks, format, bitrate });
+      setResult({ url: URL.createObjectURL(blob), name, size: blob.size, originalSize: file.size, duration: audio.duration, peaks, format, bitrate, mono: mono || audio.numberOfChannels === 1 });
       setStatus("done");
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
@@ -273,7 +295,7 @@ export function Converter({
                   >
                     {formats.map((f) => (
                       <option key={f} value={f}>
-                        {f === "mp3" ? "MP3" : "WAV (uncompressed)"}
+                        {FORMAT_LABELS[f]}
                       </option>
                     ))}
                   </select>
@@ -286,7 +308,7 @@ export function Converter({
                     id={`${ids}-bitrate`}
                     className="field disabled:opacity-60"
                     value={bitrate}
-                    disabled={busy || format !== "mp3"}
+                    disabled={busy || format === "wav"}
                     onChange={(e) => setBitrate(Number(e.target.value))}
                   >
                     {BITRATES.map((b) => (
@@ -295,8 +317,19 @@ export function Converter({
                       </option>
                     ))}
                   </select>
-                  {format !== "mp3" && <p className="mt-1 text-xs text-muted">WAV is lossless 16-bit PCM — bitrate doesn’t apply.</p>}
+                  {format === "wav" && <p className="mt-1 text-xs text-muted">WAV is lossless 16-bit PCM — bitrate doesn’t apply.</p>}
                 </div>
+                {showChannels && (
+                  <div>
+                    <label htmlFor={`${ids}-channels`} className="field-label">
+                      Channels
+                    </label>
+                    <select id={`${ids}-channels`} className="field" value={mono ? "mono" : "stereo"} disabled={busy} onChange={(e) => setMono(e.target.value === "mono")}>
+                      <option value="stereo">Stereo (2 channels)</option>
+                      <option value="mono">Mono (1 channel, smaller)</option>
+                    </select>
+                  </div>
+                )}
                 <div>
                   <label htmlFor={`${ids}-name`} className="field-label">
                     Output File Name
@@ -367,11 +400,23 @@ export function Converter({
                 src={result.url}
                 fileName={result.name}
                 peaks={result.peaks}
-                meta={`${result.format.toUpperCase()}${result.format === "mp3" ? ` · ${result.bitrate} kbps` : " · 16-bit PCM"} · ${formatBytes(
-                  result.size,
-                )} · ${formatTime(result.duration)}`}
+                meta={`${result.format.toUpperCase()}${result.format === "wav" ? " · 16-bit PCM" : ` · ${result.bitrate} kbps`}${
+                  result.mono ? " · Mono" : ""
+                } · ${formatBytes(result.size)} · ${formatTime(result.duration)}`}
               />
-              <div className="mt-3 flex justify-end">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                {showSavings ? (
+                  <p className="text-sm text-muted">
+                    {formatBytes(result.originalSize)} → <strong className="text-fg">{formatBytes(result.size)}</strong>{" "}
+                    {result.size < result.originalSize ? (
+                      <span className="font-semibold text-olive">({Math.round((1 - result.size / result.originalSize) * 100)}% smaller)</span>
+                    ) : (
+                      <span>(not smaller — try a lower bitrate or mono)</span>
+                    )}
+                  </p>
+                ) : (
+                  <span />
+                )}
                 <button type="button" onClick={reset} className="text-sm font-semibold text-ember hover:underline">
                   Convert another file
                 </button>

@@ -17,12 +17,54 @@ export type Post = {
   /** YYYY-MM-DD */
   date: string;
   updated?: string;
-  category: "How-To" | "Audio Quality" | "Guides";
-  icon: "video" | "headphones" | "mic";
+  category: "How-To" | "Audio Quality" | "Guides" | "Audio Science";
+  icon: "video" | "headphones" | "mic" | "waves";
   body: Block[];
 };
 
 export const posts: Post[] = [
+  {
+    slug: "what-is-the-speed-of-voice",
+    title: "What Is the Speed of Voice? Speed of Sound & Speaking Rate Explained",
+    description:
+      "How fast does your voice travel through air, water and solids — and how fast do people talk? The speed of sound, speaking rates in words per minute, and what it means for audio files.",
+    date: "2026-12-18",
+    category: "Audio Science",
+    icon: "waves",
+    body: [
+      { type: "p", text: "“The speed of voice” can mean two different things: **how fast your voice travels** from your mouth to someone’s ear, or **how fast you speak**. Both matter if you record, edit or convert audio, so this guide covers each one." },
+      { type: "h2", text: "How fast does your voice travel?" },
+      { type: "p", text: "Your voice is a sound wave, so it travels at the **speed of sound**. In dry air at 20 °C (68 °F), that is about **343 metres per second** — roughly **1,235 km/h or 767 mph**. A loud shout and a quiet whisper travel at the same speed; so do low and high voices." },
+      { type: "h3", text: "Speed of sound in different materials" },
+      { type: "ul", items: [
+        "**Air (0 °C):** about 331 m/s",
+        "**Air (20 °C):** about 343 m/s",
+        "**Water:** about 1,480 m/s — more than four times faster than in air",
+        "**Steel:** about 5,900 m/s",
+      ] },
+      { type: "p", text: "Sound travels faster in warmer air — roughly **0.6 m/s faster for every 1 °C**. It does not travel at all in a vacuum, which is why there is no sound in space." },
+      { type: "tip", text: "Sound takes about **3 seconds to travel 1 km** in air. Count the seconds between a lightning flash and its thunder and divide by 3 to estimate the distance in kilometres (or by 5 for miles)." },
+      { type: "h2", text: "How fast do people speak?" },
+      { type: "p", text: "Speaking speed is measured in **words per minute (wpm)**. Typical ranges for English are:" },
+      { type: "ul", items: [
+        "**Slow, careful speech:** under 110 wpm",
+        "**Presentations and lectures:** about 100–150 wpm",
+        "**Everyday conversation:** about 120–150 wpm",
+        "**Podcasts and audiobooks:** about 150–160 wpm",
+        "**Fast talkers:** 160 wpm and above",
+      ] },
+      { type: "h3", text: "How high is the human voice?" },
+      { type: "p", text: "The basic pitch (fundamental frequency) of an adult speaking voice is typically around **85–180 Hz for men** and **165–255 Hz for women**. Harmonics and consonants reach several thousand hertz, which is why speech still sounds clear at modest bitrates." },
+      { type: "h2", text: "What this means for your audio files" },
+      { type: "p", text: "If you know your script length, you can estimate both recording time and file size. Divide the word count by your speaking rate to get minutes, then use the [audio file size calculator](/audio-file-size-calculator)." },
+      { type: "ul", items: [
+        "**1,500-word script at 150 wpm** = about 10 minutes",
+        "**10 minutes at 96 kbps MP3** = about 7.2 MB",
+        "**10 minutes as CD-quality WAV** = about 106 MB",
+      ] },
+      { type: "p", text: "Because voices sit in a fairly narrow frequency range, **64–96 kbps** is usually plenty for speech. Shrink voice recordings with the [audio compressor](/audio-compressor), and see the [MP3 bitrate guide](/mp3-bitrate-guide) for music settings." },
+    ],
+  },
   {
     slug: "convert-your-own-youtube-videos-to-mp3",
     title: "How to Convert Your Own YouTube Videos to MP3 (Step-by-Step)",

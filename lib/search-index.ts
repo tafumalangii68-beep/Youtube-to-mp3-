@@ -12,7 +12,11 @@ export type SearchItem = {
 };
 
 const pages: SearchItem[] = [
-  { type: "Tool", title: "YouTube to MP3 Converter", href: "/", description: "Convert your own video and audio files to high-quality MP3 in your browser.", keywords: "home converter mp3 video audio youtube convert file" },
+  { type: "Tool", title: "YouTube to MP3 Converter", href: "/", description: "Convert your own video and audio files to high-quality MP3 in your browser.", keywords: "home free mp3 converter online youtube mp3 converter convert youtube to mp3 video audio file" },
+  { type: "Tool", title: "YouTube to WAV", href: "/youtube-to-wav", description: "Convert your own YouTube videos to lossless WAV audio.", keywords: "wav lossless youtube studio video uncompressed" },
+  { type: "Tool", title: "MP3 to OGG", href: "/mp3-to-ogg", description: "Convert MP3 to OGG (Opus) for smaller files.", keywords: "ogg opus vorbis convert" },
+  { type: "Tool", title: "Audio Compressor", href: "/audio-compressor", description: "Reduce audio file size with lower bitrate or mono.", keywords: "compress reduce size smaller shrink mono whatsapp email" },
+  { type: "Tool", title: "Audio Merger", href: "/audio-merger", description: "Join multiple audio files into one.", keywords: "merge join combine concatenate joiner" },
   { type: "Tool", title: "MP4 to MP3", href: "/mp4-to-mp3", description: "Extract audio from MP4 videos and save as MP3.", keywords: "video mov webm m4v 3gp extract audio" },
   { type: "Tool", title: "WAV to MP3", href: "/wav-to-mp3", description: "Convert WAV audio files to high-quality MP3.", keywords: "compress wave pcm uncompressed" },
   { type: "Tool", title: "M4A to MP3", href: "/m4a-to-mp3", description: "Change M4A (Apple Audio) to MP3 easily.", keywords: "aac apple iphone voice memo itunes garageband" },
@@ -53,7 +57,7 @@ export function searchSite(query: string, limit = 8): SearchItem[] {
     let score = 0;
     let all = true;
     for (const t of terms) {
-      if (title.includes(t)) score += title.startsWith(t) || title.includes(` ${t}`) ? 6 : 4;
+      if (title.includes(t)) score += title.startsWith(t) ? 8 : title.includes(` ${t}`) ? 6 : 4;
       else if (rest.includes(t)) score += 1;
       else {
         all = false;

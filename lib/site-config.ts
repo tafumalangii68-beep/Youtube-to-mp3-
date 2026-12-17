@@ -53,10 +53,14 @@ export type NavLink = { href: string; label: string; description?: string };
 
 export const toolLinks: NavLink[] = [
   { href: "/", label: "YouTube to MP3", description: "Convert your own video & audio files to MP3" },
+  { href: "/youtube-to-wav", label: "YouTube to WAV", description: "Lossless WAV from your own videos" },
   { href: "/mp4-to-mp3", label: "MP4 to MP3", description: "Extract audio from MP4 videos" },
   { href: "/wav-to-mp3", label: "WAV to MP3", description: "Compress WAV files to MP3" },
   { href: "/m4a-to-mp3", label: "M4A to MP3", description: "Convert Apple audio to MP3" },
+  { href: "/mp3-to-ogg", label: "MP3 to OGG", description: "Convert MP3 to OGG Opus" },
   { href: "/audio-converter", label: "Audio Converter", description: "Convert between MP3 and WAV" },
+  { href: "/audio-compressor", label: "Audio Compressor", description: "Reduce audio file size" },
+  { href: "/audio-merger", label: "Audio Merger", description: "Join several files into one" },
   { href: "/audio-file-size-calculator", label: "Audio File Size Calculator", description: "Estimate audio file sizes" },
 ];
 

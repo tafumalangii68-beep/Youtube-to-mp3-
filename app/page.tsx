@@ -18,7 +18,7 @@ import { homeFaqs } from "@/lib/faqs";
 import { faqSchema, pageMetadata, webAppSchema } from "@/lib/seo";
 
 const description =
-  "Free YouTube to MP3 converter for your own files. Turn MP4, WAV, M4A and other video or audio files into high-quality MP3 (up to 320 kbps) in your browser — private, fast, no sign-up.";
+  "Free YouTube to MP3 converter for your own files: a fast, private, free MP3 converter that turns MP4, WAV, M4A and more into MP3 up to 320 kbps — no sign-up.";
 
 export const metadata = pageMetadata({
   title: "YouTube to MP3 Converter – Free Online MP3 Converter",

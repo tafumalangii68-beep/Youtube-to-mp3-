@@ -38,6 +38,13 @@ export function WhatIsSection() {
               an MP4 you downloaded from your own YouTube Studio, a screen recording, or a clip from your phone. It extracts the
               audio and encodes it as a high-quality MP3 in seconds.
             </p>
+            <p>
+              It is a completely <strong className="text-fg">free MP3 converter</strong>: no sign-up, no watermarks, no daily
+              limits and no software to install. Need a different format? Try{" "}
+              <Link href="/youtube-to-wav" className="font-semibold text-ember hover:underline">YouTube to WAV</Link>,{" "}
+              <Link href="/mp3-to-ogg" className="font-semibold text-ember hover:underline">MP3 to OGG</Link> or the{" "}
+              <Link href="/audio-compressor" className="font-semibold text-ember hover:underline">audio compressor</Link>.
+            </p>
           </div>
         </div>
         <div className="card p-6 sm:p-8">

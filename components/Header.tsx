@@ -74,8 +74,8 @@ function Dropdown({ label, links, active }: { label: string; links: NavLink[]; a
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && (
-        <div className="absolute top-full left-1/2 z-50 w-72 -translate-x-1/2 pt-2">
-          <ul className="card p-2">
+        <div className={`absolute top-full left-1/2 z-50 -translate-x-1/2 pt-2 ${links.length > 6 ? "w-[36rem]" : "w-72"}`}>
+          <ul className={`card p-2 ${links.length > 6 ? "grid grid-cols-2 gap-x-1" : ""}`}>
             {links.map((l) => (
               <li key={l.href}>
                 <Link

@@ -26,6 +26,14 @@ export const homeFaqs: Faq[] = [
     q: "What is the maximum file size?",
     a: `You can convert files up to ${siteConfig.maxFileSizeMB} MB. Very long files need a lot of memory, so on phones and older computers smaller files convert more reliably.`,
   },
+  {
+    q: "How long does a conversion take?",
+    a: "Most songs and short videos convert in a few seconds. Speed depends on your device and the file length — an hour-long recording may take a minute or more. The progress bar shows the real encoding progress.",
+  },
+  {
+    q: "Will my MP3 have a watermark or audio ads?",
+    a: "No. Your MP3 contains only your audio — no watermarks, no inserted ads and no added silence.",
+  },
 ];
 
 export const faqPageFaqs: { category: string; items: Faq[] }[] = [
@@ -34,6 +42,7 @@ export const faqPageFaqs: { category: string; items: Faq[] }[] = [
     items: [
       homeFaqs[0],
       homeFaqs[1],
+      homeFaqs[7],
       {
         q: "Do I need to install any software?",
         a: "No. The converter runs in any modern browser such as Chrome, Edge, Firefox or Safari. There is nothing to install and no account to create.",

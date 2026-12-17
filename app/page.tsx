@@ -3,6 +3,15 @@ import { BadgeCheck, Check, Clock, Gift, Zap } from "lucide-react";
 import { Converter } from "@/components/tools/Converter";
 import { Benefits, HowItWorks, SectionHeading, ToolsGrid } from "@/components/sections";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import {
+  AudienceSection,
+  FeaturesSection,
+  FormatsSection,
+  OwnVideosSection,
+  QualitySection,
+  TipsAndLegalSection,
+  WhatIsSection,
+} from "@/components/HomeContent";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroIllustration, LaptopIllustration } from "@/components/illustrations";
 import { homeFaqs } from "@/lib/faqs";
@@ -60,8 +69,12 @@ export default function HomePage() {
       </section>
 
       <Benefits />
+      <WhatIsSection />
       <ToolsGrid />
       <HowItWorks />
+      <OwnVideosSection />
+      <FormatsSection />
+      <QualitySection />
 
       {/* Why choose */}
       <section className="container-site py-12">
@@ -94,6 +107,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FeaturesSection />
+      <AudienceSection />
+      <TipsAndLegalSection />
 
       {/* FAQ */}
       <section className="container-site py-12">

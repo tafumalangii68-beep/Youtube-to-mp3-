@@ -25,7 +25,7 @@ export const siteConfig = {
     /** Author bio shown in the author box on the About and guide pages. */
     bio: "Felix Fischer is a digital technology writer specializing in online audio tools, MP3 conversion, and media utilities. He enjoys exploring simple solutions that make working with digital audio easier. Through practical tutorials and informative articles, Felix helps readers understand audio conversion tools and use online media resources more effectively.",
     /** Public contact email. Leave empty to hide the email link. */
-    email: "",
+    email: "worldwebsites906@gmail.com",
     /** Optional postal / business address. */
     address: "",
   },

@@ -36,19 +36,24 @@ export default function HomePage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#3f170b] pb-28 text-white">
-        {/* Full-bleed hero artwork; the illustration sits on the right, text on the left. */}
-        <Image
-          src={images.hero.src}
-          alt={images.hero.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[78%_center] md:object-right"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#3f170b]/75 md:bg-transparent md:bg-gradient-to-r md:from-[#3f170b] md:via-[#3f170b]/80 md:to-transparent"
-        />
+        {/*
+          Hero artwork. On phones it fills the background behind a dark overlay.
+          From xl (1280px) up it is confined to the right part of the hero (max 1500px wide),
+          so the illustration never slides behind the heading on very wide screens.
+        */}
+        <div className="absolute inset-y-0 right-0 w-full xl:w-[62%] 2xl:max-w-[1500px]">
+          <Image
+            src={images.hero.src}
+            alt={images.hero.alt}
+            fill
+            priority
+            sizes="(max-width: 1280px) 100vw, 62vw"
+            className="object-cover object-[78%_center] xl:object-right"
+          />
+          {/* Blend the artwork's left edge into the hero colour */}
+          <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-[#3f170b] to-transparent xl:block" />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 bg-[#3f170b]/75 xl:hidden" />
         <div className="container-site relative flex min-h-[340px] items-center pt-10 md:min-h-[460px] md:pt-14 lg:min-h-[500px]">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-terra px-3 py-1 text-xs font-semibold shadow-cta">

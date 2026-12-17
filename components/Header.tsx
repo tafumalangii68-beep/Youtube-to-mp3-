@@ -99,15 +99,37 @@ export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const [scrolled, setScrolled] = useState(false);
+
   useEffect(() => setMobileOpen(false), [pathname]);
 
-  const isActive = (href: string) => pathname === href;
+  // Switch to the floating navbar once the page is scrolled past 50px.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
   const linkCls = (href: string) =>
     `rounded-lg px-3 py-2 text-sm font-medium transition hover:bg-white/10 ${isActive(href) ? "text-terra" : "text-white"}`;
 
   return (
-    <header className="sticky top-0 z-40 bg-choco/95 shadow-md backdrop-blur supports-[backdrop-filter]:bg-choco/90 dark:bg-[#140c08]/95">
-      <div className="container-site flex h-16 items-center justify-between gap-3">
+    // Outer header keeps a constant 64px height so the page never jumps when the bar floats.
+    <header className="sticky top-0 z-40 h-16">
+      <div
+        className={`mx-auto bg-choco/95 backdrop-blur transition-all duration-300 ease-out supports-[backdrop-filter]:bg-choco/90 motion-reduce:transition-none dark:bg-[#140c08]/95 ${
+          scrolled
+            ? "mt-2 w-[92%] rounded-[20px] border border-white/10 shadow-[0_10px_30px_-10px_rgba(48,32,24,0.55)]"
+            : "mt-0 w-full rounded-none border border-transparent shadow-md"
+        }`}
+      >
+      <div
+        className={`container-site flex items-center justify-between gap-3 transition-[height] duration-300 ease-out motion-reduce:transition-none ${
+          scrolled ? "h-14" : "h-16"
+        }`}
+      >
         <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
@@ -116,6 +138,9 @@ export function Header() {
           </Link>
           <Dropdown label="Tools" links={toolLinks} active={toolLinks.some((l) => l.href !== "/" && isActive(l.href))} />
           <Dropdown label="Guides" links={guideLinks} active={guideLinks.some((l) => isActive(l.href))} />
+          <Link href="/blog" className={linkCls("/blog")}>
+            Blog
+          </Link>
           <Link href="/faq" className={linkCls("/faq")}>
             FAQ
           </Link>
@@ -145,7 +170,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-white/10 lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-white/10 lg:hidden">
           <div className="container-site grid gap-1 py-4 text-white">
             <Link href="/" className="rounded-lg px-3 py-2 font-medium hover:bg-white/10">
               Home
@@ -164,6 +189,7 @@ export function Header() {
             ))}
             <div className="mt-2 border-t border-white/10 pt-2" />
             {[
+              ["/blog", "Blog"],
               ["/faq", "FAQ"],
               ["/about", "About"],
               ["/contact", "Contact"],
@@ -175,6 +201,7 @@ export function Header() {
           </div>
         </nav>
       )}
+      </div>
     </header>
   );
 }

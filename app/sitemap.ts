@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
+import { posts } from "@/lib/blog";
 
 const routes: { path: string; priority: number; freq: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, freq: "weekly" },
@@ -10,6 +11,7 @@ const routes: { path: string; priority: number; freq: "weekly" | "monthly" | "ye
   { path: "/audio-file-size-calculator", priority: 0.8, freq: "monthly" },
   { path: "/mp3-bitrate-guide", priority: 0.8, freq: "monthly" },
   { path: "/audio-formats-explained", priority: 0.7, freq: "monthly" },
+  { path: "/blog", priority: 0.7, freq: "weekly" },
   { path: "/faq", priority: 0.6, freq: "monthly" },
   { path: "/about", priority: 0.5, freq: "yearly" },
   { path: "/contact", priority: 0.4, freq: "yearly" },
@@ -21,5 +23,8 @@ const routes: { path: string; priority: number; freq: "weekly" | "monthly" | "ye
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(siteConfig.legalUpdated);
-  return routes.map((r) => ({ url: absoluteUrl(r.path), lastModified, changeFrequency: r.freq, priority: r.priority }));
+  return [
+    ...routes.map((r) => ({ url: absoluteUrl(r.path), lastModified, changeFrequency: r.freq, priority: r.priority })),
+    ...posts.map((p) => ({ url: absoluteUrl(`/blog/${p.slug}`), lastModified: new Date(p.updated ?? p.date), changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
 }

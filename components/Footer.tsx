@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
 import { CookieSettingsButton } from "./CookieConsent";
+import { SocialIcons } from "./SocialIcons";
 import { companyLinks, guideLinks, legalLinks, siteConfig, toolLinks, type NavLink } from "@/lib/site-config";
 
 function Column({ title, links }: { title: string; links: NavLink[] }) {
@@ -31,6 +32,7 @@ export function Footer() {
           <p className="mt-3 max-w-xs text-xs leading-5 text-white/50">
             Not affiliated with, endorsed by or sponsored by YouTube or Google LLC.
           </p>
+          <SocialIcons />
         </div>
         <Column title="Tools" links={toolLinks} />
         <Column title="Guides" links={guideLinks} />

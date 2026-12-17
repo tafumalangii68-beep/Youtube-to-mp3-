@@ -1,5 +1,6 @@
 import { faqPageFaqs } from "./faqs";
 import { slugify } from "./slug";
+import { posts } from "./blog";
 
 export type SearchItem = {
   title: string;
@@ -32,7 +33,12 @@ const faqs: SearchItem[] = faqPageFaqs.flatMap((c) =>
   c.items.map((f) => ({ type: "FAQ" as const, title: f.q, href: `/faq#${slugify(f.q)}`, description: f.a })),
 );
 
-export const searchIndex: SearchItem[] = [...pages, ...faqs];
+const blog: SearchItem[] = [
+  { type: "Page", title: "Blog", href: "/blog", description: "Tutorials and tips about MP3 conversion and audio quality.", keywords: "blog articles tutorials news posts" },
+  ...posts.map((p) => ({ type: "Guide" as const, title: p.title, href: `/blog/${p.slug}`, description: p.description, keywords: `blog article ${p.category}` })),
+];
+
+export const searchIndex: SearchItem[] = [...pages, ...blog, ...faqs];
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
 

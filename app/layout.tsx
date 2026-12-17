@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site-config";
 
@@ -46,6 +47,7 @@ const siteSchema = [
     url: siteConfig.url,
     logo: `${siteConfig.url}/icon.svg`,
     ...(siteConfig.owner.email ? { email: siteConfig.owner.email } : {}),
+    ...(Object.values(siteConfig.social).some(Boolean) ? { sameAs: Object.values(siteConfig.social).filter(Boolean) } : {}),
   },
 ];
 
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
+        <ScrollToTop />
         <CookieConsent />
       </body>
     </html>

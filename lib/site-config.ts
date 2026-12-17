@@ -29,6 +29,20 @@ export const siteConfig = {
     /** Optional postal / business address. */
     address: "",
   },
+  /**
+   * Social profile URLs shown as icons in the footer.
+   * Paste your full profile link (e.g. "https://www.facebook.com/yourpage").
+   * Leave a value empty ("") to hide that icon.
+   */
+  social: {
+    facebook: "",
+    x: "",
+    instagram: "",
+    youtube: "",
+    pinterest: "",
+    linkedin: "",
+    tiktok: "",
+  },
   /** Last date the legal pages were reviewed (YYYY-MM-DD). */
   legalUpdated: "2026-12-17",
   /** Max local file size accepted by the converters, in megabytes. */
@@ -53,6 +67,7 @@ export const guideLinks: NavLink[] = [
 
 export const companyLinks: NavLink[] = [
   { href: "/about", label: "About Us" },
+  { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact Us" },
   { href: "/faq", label: "FAQ" },
 ];

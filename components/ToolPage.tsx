@@ -1,4 +1,5 @@
 import { PageHero } from "./PageHero";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { FaqAccordion } from "./FaqAccordion";
 import { JsonLd } from "./JsonLd";
 import { HowItWorks, SectionHeading, ToolsGrid, type Step } from "./sections";
@@ -49,6 +50,7 @@ export function ToolPage({
           <FaqAccordion faqs={faqs} />
         </div>
       </section>
+      <RelatedLinks path={path} />
       <ToolsGrid exclude={path} />
     </>
   );

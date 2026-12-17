@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { PageHero } from "@/components/PageHero";
 import { AuthorBox } from "@/components/AuthorBox";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -98,6 +99,7 @@ export default function Page() {
           <ul>
             <li><strong>Never exceed your source:</strong> converting a 128 kbps file to 320 kbps only makes it larger.</li>
             <li><strong>Consider storage:</strong> use the <Link href="/audio-file-size-calculator">audio file size calculator</Link> to compare sizes.</li>
+            <li><strong>Need smaller files?</strong> Lower the bitrate or switch to mono with the <Link href="/audio-compressor">audio compressor</Link>, or try OGG Opus with <Link href="/mp3-to-ogg">MP3 to OGG</Link>.</li>
             <li><strong>Ready to convert?</strong> Use our <Link href="/">YouTube to MP3 converter</Link> for your own files, or the <Link href="/wav-to-mp3">WAV to MP3</Link> tool.</li>
           </ul>
         </div>
@@ -112,6 +114,7 @@ export default function Page() {
           <FaqAccordion faqs={faqs} />
         </div>
       </section>
+      <RelatedLinks path={path} />
       <ToolsGrid exclude={path} />
     </>
   );

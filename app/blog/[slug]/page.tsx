@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Calendar, Clock } from "lucide-react";
@@ -85,6 +86,7 @@ export default async function Page({ params }: Props) {
           </div>
         </div>
       </article>
+      <RelatedLinks path={`/blog/${post.slug}`} title="Try These Tools" />
       {related.length > 0 && (
         <section className="container-site max-w-4xl pb-6">
           <SectionHeading title="Keep Reading" />

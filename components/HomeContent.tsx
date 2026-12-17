@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   AudioLines,
   BookOpen,
   Check,
@@ -95,22 +96,30 @@ export function OwnVideosSection() {
         ))}
       </ol>
       <p className="mt-5 text-center text-sm text-muted">
-        Don’t own the video? Ask the creator for the audio file or use YouTube Premium’s official offline feature.
+        Don’t own the video? Ask the creator for the audio file or use YouTube Premium’s official offline feature.{" "}
+        <Link href="/blog/convert-your-own-youtube-videos-to-mp3" className="font-semibold text-ember hover:underline">
+          Read the full step-by-step guide →
+        </Link>
+      </p>
+      <p className="mt-2 text-center text-sm text-muted">
+        Prefer lossless audio for editing? Use{" "}
+        <Link href="/youtube-to-wav" className="font-semibold text-ember hover:underline">YouTube to WAV</Link> or the{" "}
+        <Link href="/mp4-to-mp3" className="font-semibold text-ember hover:underline">MP4 to MP3 converter</Link>.
       </p>
     </section>
   );
 }
 
 /* ---------- Supported formats ---------- */
-const formats: { name: string; kind: "Video" | "Audio"; text: string }[] = [
-  { name: "MP4", kind: "Video", text: "Most common video format from phones, cameras and YouTube Studio." },
-  { name: "MOV", kind: "Video", text: "Apple QuickTime videos from iPhone and Mac." },
-  { name: "WEBM", kind: "Video", text: "Web videos and screen recordings." },
-  { name: "WAV", kind: "Audio", text: "Uncompressed studio recordings." },
-  { name: "M4A", kind: "Audio", text: "Apple audio, Voice Memos and iTunes." },
-  { name: "AAC", kind: "Audio", text: "Efficient lossy audio used by many apps." },
-  { name: "FLAC", kind: "Audio", text: "Lossless audio for archiving." },
-  { name: "OGG / OPUS", kind: "Audio", text: "Open formats used in games and voice apps." },
+const formats: { name: string; kind: "Video" | "Audio"; text: string; href: string }[] = [
+  { name: "MP4", kind: "Video", text: "Most common video format from phones, cameras and YouTube Studio.", href: "/mp4-to-mp3" },
+  { name: "MOV", kind: "Video", text: "Apple QuickTime videos from iPhone and Mac.", href: "/mp4-to-mp3" },
+  { name: "WEBM", kind: "Video", text: "Web videos and screen recordings.", href: "/audio-converter" },
+  { name: "WAV", kind: "Audio", text: "Uncompressed studio recordings.", href: "/wav-to-mp3" },
+  { name: "M4A", kind: "Audio", text: "Apple audio, Voice Memos and iTunes.", href: "/m4a-to-mp3" },
+  { name: "AAC", kind: "Audio", text: "Efficient lossy audio used by many apps.", href: "/m4a-to-mp3" },
+  { name: "FLAC", kind: "Audio", text: "Lossless audio for archiving.", href: "/audio-converter" },
+  { name: "OGG / OPUS", kind: "Audio", text: "Open formats used in games and voice apps.", href: "/mp3-to-ogg" },
 ];
 
 export function FormatsSection() {
@@ -119,7 +128,8 @@ export function FormatsSection() {
       <SectionHeading title="Supported File Formats" subtitle="Convert almost any video or audio file your browser can play into MP3 or WAV." />
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {formats.map((f) => (
-          <li key={f.name} className="card p-4">
+          <li key={f.name}>
+            <Link href={f.href} className="card group block h-full p-4 transition hover:-translate-y-0.5 hover:border-terra">
             <div className="flex items-center justify-between gap-2">
               <span className="font-display text-lg font-extrabold text-brown dark:text-terra">{f.name}</span>
               <span
@@ -129,6 +139,7 @@ export function FormatsSection() {
               </span>
             </div>
             <p className="mt-1.5 text-xs leading-5 text-muted">{f.text}</p>
+            </Link>
           </li>
         ))}
       </ul>
@@ -194,11 +205,11 @@ export function QualitySection() {
 }
 
 /* ---------- Key features ---------- */
-const features: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Headphones, title: "Up to 320 kbps", text: "Studio-grade MP3 encoding with eight bitrate options from 32 to 320 kbps." },
-  { icon: ShieldCheck, title: "100% Private", text: "Files are processed on your device and never uploaded to any server." },
+const features: { icon: LucideIcon; title: string; text: string; href?: string }[] = [
+  { icon: Headphones, title: "Up to 320 kbps", text: "Studio-grade MP3 encoding with eight bitrate options from 32 to 320 kbps.", href: "/mp3-bitrate-guide" },
+  { icon: ShieldCheck, title: "100% Private", text: "Files are processed on your device and never uploaded to any server.", href: "/privacy-policy" },
   { icon: AudioLines, title: "Waveform Preview", text: "Listen to your MP3 and scrub through the waveform before downloading." },
-  { icon: Sparkles, title: "MP3 or WAV Output", text: "Choose compressed MP3 for sharing or lossless WAV for editing." },
+  { icon: Sparkles, title: "MP3 or WAV Output", text: "Choose compressed MP3 for sharing or lossless WAV for editing.", href: "/audio-converter" },
   { icon: MonitorSmartphone, title: "Any Device", text: "Works in Chrome, Edge, Firefox and Safari on desktop, Android and iPhone." },
   { icon: Moon, title: "Light & Dark Mode", text: "Easy on the eyes day or night, with a fully accessible keyboard-friendly UI." },
 ];
@@ -208,42 +219,53 @@ export function FeaturesSection() {
     <section className="container-site py-12">
       <SectionHeading title="Key Features of Our MP3 Converter" subtitle="Everything you need to convert audio quickly, safely and in great quality." />
       <div className="mb-6 grid gap-4 sm:grid-cols-2">
-        <figure className="card overflow-hidden">
+        <Link href="/audio-converter" className="card group block overflow-hidden transition hover:border-terra">
           <SiteImage name="devices" sizes="(max-width: 640px) 90vw, 560px" className="aspect-[16/9] object-cover" />
-          <figcaption className="p-4 text-sm text-muted">
-            <strong className="text-fg">Works everywhere</strong> — Windows, Mac, Android and iPhone, right in your browser.
-          </figcaption>
-        </figure>
-        <figure className="card overflow-hidden">
+          <span className="block p-4 text-sm text-muted">
+            <strong className="text-fg group-hover:text-ember">Works everywhere</strong> — Windows, Mac, Android and iPhone, right in your browser.
+          </span>
+        </Link>
+        <Link href="/privacy-policy" className="card group block overflow-hidden transition hover:border-terra">
           <SiteImage name="privacy" sizes="(max-width: 640px) 90vw, 560px" className="aspect-[16/9] object-cover" />
-          <figcaption className="p-4 text-sm text-muted">
-            <strong className="text-fg">Private by design</strong> — your files are converted on your device and never uploaded.
-          </figcaption>
-        </figure>
+          <span className="block p-4 text-sm text-muted">
+            <strong className="text-fg group-hover:text-ember">Private by design</strong> — your files are converted on your device and never uploaded.
+          </span>
+        </Link>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="card flex gap-4 p-5">
+        {features.map(({ icon: Icon, title, text, href }) => {
+          const inner = (
+            <>
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-ember">
               <Icon className="h-6 w-6" aria-hidden="true" />
             </span>
             <span>
-              <h3 className="font-display font-bold text-fg">{title}</h3>
+              <h3 className="font-display font-bold text-fg group-hover:text-ember">{title}</h3>
               <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
             </span>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={title}>
+              {href ? (
+                <Link href={href} className="card group flex h-full gap-4 p-5 transition hover:-translate-y-0.5 hover:border-terra">{inner}</Link>
+              ) : (
+                <div className="card flex h-full gap-4 p-5">{inner}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
 }
 
 /* ---------- Who it's for ---------- */
-const audiences: { image: ImageName; title: string; text: string }[] = [
-  { image: "audience-creators", title: "Content Creators", text: "Turn your YouTube videos into podcast episodes, audiograms and audio clips." },
-  { image: "audience-podcasters", title: "Podcasters", text: "Export recordings to compact MP3 files that every podcast host accepts." },
-  { image: "audience-students", title: "Students & Teachers", text: "Convert recorded lectures and lessons into audio for revision on the go." },
-  { image: "audience-professionals", title: "Professionals", text: "Save meeting and webinar recordings as lightweight audio for notes and sharing." },
+const audiences: { image: ImageName; title: string; text: string; href: string; cta: string }[] = [
+  { image: "audience-creators", title: "Content Creators", text: "Turn your YouTube videos into podcast episodes, audiograms and audio clips.", href: "/blog/convert-your-own-youtube-videos-to-mp3", cta: "Creator guide" },
+  { image: "audience-podcasters", title: "Podcasters", text: "Export recordings to compact MP3 files that every podcast host accepts.", href: "/audio-compressor", cta: "Audio Compressor" },
+  { image: "audience-students", title: "Students & Teachers", text: "Convert recorded lectures and lessons into audio for revision on the go.", href: "/blog/convert-iphone-voice-memos-to-mp3", cta: "Voice memo guide" },
+  { image: "audience-professionals", title: "Professionals", text: "Save meeting and webinar recordings as lightweight audio for notes and sharing.", href: "/audio-merger", cta: "Audio Merger" },
 ];
 
 export function AudienceSection() {
@@ -251,13 +273,18 @@ export function AudienceSection() {
     <section className="container-site py-12">
       <SectionHeading title="Who Is This Converter For?" subtitle="Built for anyone who works with their own audio and video files." />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {audiences.map(({ image, title, text }) => (
-          <li key={title} className="card overflow-hidden text-center">
+        {audiences.map(({ image, title, text, href, cta }) => (
+          <li key={title}>
+            <Link href={href} className="card group block h-full overflow-hidden text-center transition hover:-translate-y-0.5 hover:border-terra">
             <SiteImage name={image} sizes="(max-width: 640px) 90vw, 280px" className="aspect-[4/3] object-cover" />
             <div className="p-5">
-              <h3 className="font-display font-bold text-fg">{title}</h3>
+              <h3 className="font-display font-bold text-fg group-hover:text-ember">{title}</h3>
               <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ember">
+                {cta} <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
+              </span>
             </div>
+            </Link>
           </li>
         ))}
       </ul>
@@ -267,12 +294,13 @@ export function AudienceSection() {
 
 /* ---------- Tips + legality ---------- */
 export function TipsAndLegalSection() {
-  const tips = [
-    "Start from the highest-quality source file you have.",
-    "Match the bitrate to your content: 320 kbps for music, 96–128 kbps for speech.",
-    "Keep your original file — every MP3 encode loses a little detail.",
-    "Use descriptive file names so your MP3s are easy to find later.",
-    "For editing, export WAV first and convert to MP3 only at the end.",
+  const link = "font-semibold text-ember hover:underline";
+  const tips: { key: string; node: React.ReactNode }[] = [
+    { key: "source", node: "Start from the highest-quality source file you have." },
+    { key: "bitrate", node: <>Match the bitrate to your content: 320 kbps for music, 96–128 kbps for speech — see the <Link href="/mp3-bitrate-guide" className={link}>bitrate guide</Link>.</> },
+    { key: "original", node: "Keep your original file — every MP3 encode loses a little detail." },
+    { key: "size", node: <>Check the result size first with the <Link href="/audio-file-size-calculator" className={link}>file size calculator</Link>, and shrink big files with the <Link href="/audio-compressor" className={link}>audio compressor</Link>.</> },
+    { key: "wav", node: <>For editing, export <Link href="/youtube-to-wav" className={link}>WAV</Link> first and convert to MP3 only at the end.</> },
   ];
   return (
     <section className="container-site py-12">
@@ -284,9 +312,9 @@ export function TipsAndLegalSection() {
           </div>
           <ol className="mt-4 space-y-2.5">
             {tips.map((t, i) => (
-              <li key={t} className="flex gap-3 text-[15px] leading-6 text-muted">
+              <li key={t.key} className="flex gap-3 text-[15px] leading-6 text-muted">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-bold text-ember">{i + 1}</span>
-                {t}
+                <span>{t.node}</span>
               </li>
             ))}
           </ol>

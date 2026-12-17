@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { PageHero } from "@/components/PageHero";
 import { AuthorBox } from "@/components/AuthorBox";
 import { JsonLd } from "@/components/JsonLd";
@@ -67,11 +68,11 @@ export default function Page() {
           <h2>AAC and M4A</h2>
           <p>AAC is MP3’s successor and is slightly more efficient. M4A is the file container Apple uses for AAC audio. Need MP3 instead? Use <Link href="/m4a-to-mp3">M4A to MP3</Link>.</p>
           <h2>WAV</h2>
-          <p>The standard for recording and editing. CD-quality stereo WAV uses about 10 MB per minute. Compress it with <Link href="/wav-to-mp3">WAV to MP3</Link>.</p>
+          <p>The standard for recording and editing. CD-quality stereo WAV uses about 10 MB per minute. Compress it with <Link href="/wav-to-mp3">WAV to MP3</Link>, or get WAV audio from your own videos with <Link href="/youtube-to-wav">YouTube to WAV</Link>.</p>
           <h2>FLAC</h2>
           <p>Lossless and roughly half the size of WAV — ideal for archiving CDs. Convert FLAC to MP3 with the <Link href="/audio-converter">audio converter</Link>.</p>
           <h2>OGG Vorbis and Opus</h2>
-          <p>Open, royalty-free codecs. Opus is outstanding for speech at very low bitrates and is used by many voice-chat apps.</p>
+          <p>Open, royalty-free codecs. Opus is outstanding for speech at very low bitrates and is used by many voice-chat apps. Create OGG Opus files with the <Link href="/mp3-to-ogg">MP3 to OGG converter</Link>.</p>
           <h2>Video files (MP4, MOV, WEBM)</h2>
           <p>Video containers usually carry an AAC or Opus audio track. You can pull that audio out with <Link href="/mp4-to-mp3">MP4 to MP3</Link>.</p>
         </div>
@@ -79,6 +80,7 @@ export default function Page() {
       <div className="container-site mt-6">
         <AuthorBox />
       </div>
+      <RelatedLinks path={path} />
       <ToolsGrid />
     </>
   );

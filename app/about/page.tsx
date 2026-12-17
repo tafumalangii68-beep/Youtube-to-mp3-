@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { Layers, ShieldCheck, Target, UserRound } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { AuthorBox } from "@/components/AuthorBox";
@@ -48,7 +49,9 @@ export default function Page() {
           <ul className="list-disc space-y-1 pl-5">
             <li><Link className="text-ember hover:underline" href="/mp4-to-mp3">MP4 to MP3</Link>, <Link className="text-ember hover:underline" href="/wav-to-mp3">WAV to MP3</Link> and <Link className="text-ember hover:underline" href="/m4a-to-mp3">M4A to MP3</Link> converters</li>
             <li>A general <Link className="text-ember hover:underline" href="/audio-converter">audio converter</Link> with MP3 and WAV output</li>
-            <li>An <Link className="text-ember hover:underline" href="/audio-file-size-calculator">audio file size calculator</Link> and an <Link className="text-ember hover:underline" href="/mp3-bitrate-guide">MP3 bitrate guide</Link></li>
+            <li><Link className="text-ember hover:underline" href="/youtube-to-wav">YouTube to WAV</Link> and <Link className="text-ember hover:underline" href="/mp3-to-ogg">MP3 to OGG</Link> converters</li>
+            <li>An <Link className="text-ember hover:underline" href="/audio-compressor">audio compressor</Link> and an <Link className="text-ember hover:underline" href="/audio-merger">audio merger</Link></li>
+            <li>An <Link className="text-ember hover:underline" href="/audio-file-size-calculator">audio file size calculator</Link>, an <Link className="text-ember hover:underline" href="/mp3-bitrate-guide">MP3 bitrate guide</Link> and our <Link className="text-ember hover:underline" href="/blog">blog</Link> with practical tutorials</li>
           </ul>
         </InfoCard>
         <InfoCard icon={ShieldCheck} title="Privacy & Usability First">
@@ -79,6 +82,7 @@ export default function Page() {
           {siteConfig.name} is not affiliated with, endorsed by or sponsored by YouTube or Google LLC.
         </p>
       </div>
+      <RelatedLinks path="/about" title="Explore the Site" />
     </>
   );
 }

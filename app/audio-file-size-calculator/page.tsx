@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { PageHero } from "@/components/PageHero";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
@@ -57,6 +58,7 @@ export default function Page() {
           <FaqAccordion faqs={faqs} />
         </div>
       </section>
+      <RelatedLinks path={path} />
       <ToolsGrid exclude={path} />
     </>
   );

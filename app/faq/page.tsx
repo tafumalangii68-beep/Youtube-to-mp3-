@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { PageHero } from "@/components/PageHero";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,6 +42,7 @@ export default function Page() {
           </div>
         </div>
       </div>
+      <RelatedLinks path="/faq" title="Popular Tools & Guides" />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/PageHero";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/blog/PostCard";
 import { sortedPosts } from "@/lib/blog";
@@ -38,6 +39,7 @@ export default function Page() {
           ))}
         </ul>
       </section>
+      <RelatedLinks path="/blog" title="Popular Tools" />
     </>
   );
 }

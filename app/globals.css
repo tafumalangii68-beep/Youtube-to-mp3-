@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette (fixed) */
+@theme {
+  --color-choco: #542719;
+  --color-brown: #71351f;
+  --color-ember: #c65b24;
+  --color-terra: #d9793d;
+  --color-cream: #fff8ef;
+  --color-beige: #f4e7d8;
+  --color-peach: #fce8d8;
+  --color-olive: #85874c;
+  --color-ink: #302018;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(84 39 25 / 0.06), 0 8px 24px -12px rgb(84 39 25 / 0.18);
+  --shadow-cta: 0 6px 16px -6px rgb(198 91 36 / 0.55);
+}
+
+/* Semantic tokens that switch with the theme */
+:root {
+  --bg: #fff8ef;
+  --bg-soft: #f4e7d8;
+  --surface: #ffffff;
+  --surface-2: #fffaf4;
+  --fg: #302018;
+  --muted: #6b5546;
+  --line: #ecd9c6;
+  --accent-soft: #fce8d8;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #1b110c;
+  --bg-soft: #24170f;
+  --surface: #2a1a12;
+  --surface-2: #311f16;
+  --fg: #f8ece0;
+  --muted: #c9b2a0;
+  --line: #4a3022;
+  --accent-soft: #3b2418;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent-soft: var(--accent-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-terra to-ember px-5 py-3 font-display font-semibold text-white shadow-cta transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 font-semibold text-fg transition hover:border-terra hover:text-ember;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-fg;
+  }
+  .field {
+    @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-fg outline-none transition focus:border-terra focus:ring-2 focus:ring-terra/25;
+  }
+  .section-title {
+    @apply font-display text-2xl font-bold text-brown sm:text-3xl dark:text-terra;
+  }
+  .prose-site {
+    @apply max-w-none text-[15px] leading-7 text-muted;
+  }
+  .prose-site h2 {
+    @apply mt-10 mb-3 text-xl font-bold text-fg sm:text-2xl;
+  }
+  .prose-site h3 {
+    @apply mt-6 mb-2 text-lg font-bold text-fg;
+  }
+  .prose-site p {
+    @apply mb-4;
+  }
+  .prose-site ul {
+    @apply mb-4 list-disc space-y-1.5 pl-5;
+  }
+  .prose-site ol {
+    @apply mb-4 list-decimal space-y-1.5 pl-5;
+  }
+  .prose-site a {
+    @apply font-medium text-ember underline underline-offset-2 hover:text-brown dark:hover:text-terra;
+  }
+  .prose-site strong {
+    @apply text-fg;
+  }
+}
+
+/* Custom select arrow */
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a0603a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+/* FAQ accordion (native <details>) */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+.animate-indeterminate {
+  animation: indeterminate 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-indeterminate {
+    animation-duration: 3s;
+  }
+}

@@ -1,0 +1,22 @@
+import { ChevronDown } from "lucide-react";
+import type { Faq } from "@/lib/seo";
+
+export function FaqAccordion({ faqs, compact = false }: { faqs: Faq[]; compact?: boolean }) {
+  return (
+    <div className="card divide-y divide-line overflow-hidden">
+      {faqs.map((f) => (
+        <details key={f.q} className="group">
+          <summary
+            className={`flex cursor-pointer items-center justify-between gap-4 font-semibold text-fg transition hover:bg-accent-soft/60 ${
+              compact ? "px-4 py-3 text-sm" : "px-5 py-4 text-[15px]"
+            }`}
+          >
+            {f.q}
+            <ChevronDown className="faq-chevron h-4 w-4 shrink-0 text-ember transition-transform" aria-hidden="true" />
+          </summary>
+          <p className={`text-sm leading-6 text-muted ${compact ? "px-4 pb-4" : "px-5 pb-5"}`}>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}

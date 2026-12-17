@@ -1,0 +1,112 @@
+import Link from "next/link";
+import { BadgeCheck, Check, Clock, Gift, Zap } from "lucide-react";
+import { Converter } from "@/components/tools/Converter";
+import { Benefits, HowItWorks, SectionHeading, ToolsGrid } from "@/components/sections";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { JsonLd } from "@/components/JsonLd";
+import { HeroIllustration, LaptopIllustration } from "@/components/illustrations";
+import { homeFaqs } from "@/lib/faqs";
+import { faqSchema, pageMetadata, webAppSchema } from "@/lib/seo";
+
+const description =
+  "Free YouTube to MP3 converter for your own files. Turn MP4, WAV, M4A and other video or audio files into high-quality MP3 (up to 320 kbps) in your browser — private, fast, no sign-up.";
+
+export const metadata = pageMetadata({
+  title: "YouTube to MP3 Converter – Free Online MP3 Converter",
+  description,
+  path: "/",
+  absoluteTitle: true,
+});
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd data={[webAppSchema("YouTube to MP3 Converter", description, "/"), faqSchema(homeFaqs)]} />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#5e2a1a] via-brown to-[#b3532a] pb-28 text-white dark:from-[#1f120c] dark:via-[#3a1d12] dark:to-[#6e3018]">
+        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-terra/25 blur-3xl" />
+        <div className="container-site relative grid items-center gap-6 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-14">
+          <div>
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-terra px-3 py-1 text-xs font-semibold shadow-cta">
+              <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Free Online Audio Converter
+            </p>
+            <h1 className="mt-4 font-display text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
+              YouTube to MP3 Converter
+            </h1>
+            <p className="mt-4 max-w-lg text-[15px] leading-7 text-white/85 sm:text-base">
+              Convert your videos and audio files to high-quality MP3 online. Fast, free, and easy to use — no software or
+              account required.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+              <li className="flex items-center gap-2">
+                <Zap className="h-5 w-5 text-[#f6b27c]" aria-hidden="true" /> High Quality
+              </li>
+              <li className="flex items-center gap-2">
+                <Clock className="h-5 w-5 text-[#f6b27c]" aria-hidden="true" /> Fast Conversion
+              </li>
+              <li className="flex items-center gap-2">
+                <Gift className="h-5 w-5 text-[#f6b27c]" aria-hidden="true" /> 100% Free
+              </li>
+            </ul>
+          </div>
+          <HeroIllustration className="mx-auto w-full max-w-md md:max-w-none" />
+        </div>
+      </section>
+
+      {/* Converter */}
+      <section aria-label="Converter" className="container-site relative z-10 -mt-20">
+        <Converter showYoutubeTab />
+      </section>
+
+      <Benefits />
+      <ToolsGrid />
+      <HowItWorks />
+
+      {/* Why choose */}
+      <section className="container-site py-12">
+        <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-r from-peach to-beige p-6 sm:p-10 md:grid-cols-[1fr_1.3fr] dark:from-accent-soft dark:to-surface">
+          <LaptopIllustration className="mx-auto w-full max-w-sm" />
+          <div>
+            <h2 className="section-title">Why Use Our YouTube to MP3 Converter?</h2>
+            <ul className="mt-5 space-y-2.5">
+              {[
+                "Simple and user-friendly interface",
+                "High-quality MP3 conversion (up to 320 kbps)",
+                "Works on all devices (Windows, Mac, Android, iOS)",
+                "No software installation required",
+                "Completely free to use",
+              ].map((t) => (
+                <li key={t} className="flex items-start gap-2.5 text-fg">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-ember" strokeWidth={3} aria-hidden="true" />
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm leading-6 text-muted">
+              Conversion uses a proven LAME-based MP3 encoder running directly in your browser, so your files are{" "}
+              <strong className="text-fg">never uploaded</strong> to any server. Not sure which quality to choose? Read our{" "}
+              <Link href="/mp3-bitrate-guide" className="font-semibold text-ember hover:underline">
+                MP3 bitrate guide
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="container-site py-12">
+        <SectionHeading title="Frequently Asked Questions" subtitle="Find quick answers to common questions about our YouTube to MP3 converter." />
+        <div className="mx-auto max-w-4xl">
+          <FaqAccordion faqs={homeFaqs} compact />
+          <p className="mt-4 text-center text-sm">
+            <Link href="/faq" className="font-semibold text-ember hover:underline">
+              See all questions →
+            </Link>
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

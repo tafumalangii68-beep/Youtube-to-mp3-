@@ -1,0 +1,65 @@
+/**
+ * Central site configuration.
+ *
+ * ✏️  EDIT THIS FILE before going live:
+ *   - `url`: your real production domain (no trailing slash). Used for canonical
+ *     URLs, the sitemap, robots.txt and Open Graph tags.
+ *   - `owner`: your genuine owner / publisher details. Leave a field as an empty
+ *     string if you don't want it shown — the UI hides empty values.
+ */
+export const siteConfig = {
+  name: "YouTube to MP3",
+  /** Replace with your real domain, e.g. "https://www.yourdomain.com" */
+  url: "https://www.example.com",
+  locale: "en_US",
+  description:
+    "Free online YouTube to MP3 converter for your own audio and video files. Convert MP4, WAV, M4A and more to high-quality MP3 right in your browser — no uploads, no sign-up.",
+  tagline: "A free and easy online tool to convert videos and audio files to high-quality MP3.",
+  owner: {
+    /** Your name or company name (shown in the header author box and About page). */
+    name: "",
+    /** Short role shown under the name, e.g. "Founder & Developer". */
+    role: "",
+    /** Public contact email. Leave empty to hide the email link. */
+    email: "",
+    /** Optional postal / business address. */
+    address: "",
+  },
+  /** Last date the legal pages were reviewed (YYYY-MM-DD). */
+  legalUpdated: "2026-12-17",
+  /** Max local file size accepted by the converters, in megabytes. */
+  maxFileSizeMB: 500,
+} as const;
+
+export type NavLink = { href: string; label: string; description?: string };
+
+export const toolLinks: NavLink[] = [
+  { href: "/", label: "YouTube to MP3", description: "Convert your own video & audio files to MP3" },
+  { href: "/mp4-to-mp3", label: "MP4 to MP3", description: "Extract audio from MP4 videos" },
+  { href: "/wav-to-mp3", label: "WAV to MP3", description: "Compress WAV files to MP3" },
+  { href: "/m4a-to-mp3", label: "M4A to MP3", description: "Convert Apple audio to MP3" },
+  { href: "/audio-converter", label: "Audio Converter", description: "Convert between MP3 and WAV" },
+  { href: "/audio-file-size-calculator", label: "Audio File Size Calculator", description: "Estimate audio file sizes" },
+];
+
+export const guideLinks: NavLink[] = [
+  { href: "/mp3-bitrate-guide", label: "MP3 Bitrate Guide", description: "Pick the right MP3 quality" },
+  { href: "/audio-formats-explained", label: "Audio Formats Explained", description: "MP3, WAV, M4A, FLAC & more" },
+];
+
+export const companyLinks: NavLink[] = [
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
+  { href: "/faq", label: "FAQ" },
+];
+
+export const legalLinks: NavLink[] = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-and-conditions", label: "Terms & Conditions" },
+  { href: "/copyright-policy", label: "Copyright Policy" },
+  { href: "/disclaimer", label: "Disclaimer" },
+];
+
+export function absoluteUrl(path = "/") {
+  return `${siteConfig.url}${path === "/" ? "" : path}`;
+}

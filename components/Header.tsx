@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -18,16 +19,20 @@ function initials(name: string) {
 }
 
 function AuthorBox() {
-  const { name, role } = siteConfig.owner;
+  const { name, role, image } = siteConfig.owner;
   return (
     <Link
       href="/about#author"
       className="hidden items-center gap-2 rounded-full bg-white/10 py-1 pr-3 pl-1 text-left transition hover:bg-white/20 xl:flex"
       aria-label={name ? `About the author, ${name}` : "About the author"}
     >
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-terra to-ember text-xs font-bold text-white">
-        {name ? initials(name) : <UserRound className="h-4 w-4" aria-hidden="true" />}
-      </span>
+      {image ? (
+        <Image src={image} alt="" width={28} height={28} className="h-7 w-7 rounded-full object-cover ring-2 ring-terra" />
+      ) : (
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-terra to-ember text-xs font-bold text-white">
+          {name ? initials(name) : <UserRound className="h-4 w-4" aria-hidden="true" />}
+        </span>
+      )}
       <span className="leading-tight">
         <span className="block text-xs font-semibold text-white">{name || "Author"}</span>
         <span className="block text-[10px] text-white/70">{role || "About the site"}</span>

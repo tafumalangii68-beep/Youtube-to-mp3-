@@ -72,6 +72,17 @@ export function articleSchema(headline: string, description: string, path: strin
     mainEntityOfPage: absoluteUrl(path),
     dateModified: siteConfig.legalUpdated,
     publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
-    ...(siteConfig.owner.name ? { author: { "@type": "Person", name: siteConfig.owner.name } } : {}),
+    ...(siteConfig.owner.name
+      ? {
+          author: {
+            "@type": "Person",
+            name: siteConfig.owner.name,
+            jobTitle: siteConfig.owner.role || undefined,
+            description: siteConfig.owner.bio || undefined,
+            image: siteConfig.owner.image ? absoluteUrl(siteConfig.owner.image) : undefined,
+            url: absoluteUrl("/about"),
+          },
+        }
+      : {}),
   };
 }

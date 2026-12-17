@@ -17,9 +17,13 @@ export const siteConfig = {
   tagline: "A free and easy online tool to convert videos and audio files to high-quality MP3.",
   owner: {
     /** Your name or company name (shown in the header author box and About page). */
-    name: "",
+    name: "Felix Fischer",
     /** Short role shown under the name, e.g. "Founder & Developer". */
-    role: "",
+    role: "Digital Technology Writer",
+    /** Author photo in /public (square image works best). Leave empty for initials. */
+    image: "/images/felix-fischer.jpg",
+    /** Author bio shown in the author box on the About and guide pages. */
+    bio: "Felix Fischer is a digital technology writer specializing in online audio tools, MP3 conversion, and media utilities. He enjoys exploring simple solutions that make working with digital audio easier. Through practical tutorials and informative articles, Felix helps readers understand audio conversion tools and use online media resources more effectively.",
     /** Public contact email. Leave empty to hide the email link. */
     email: "",
     /** Optional postal / business address. */

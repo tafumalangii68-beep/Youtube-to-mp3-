@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Layers, ShieldCheck, Target, UserRound } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
+import { AuthorBox } from "@/components/AuthorBox";
 import { LaptopIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -26,7 +27,7 @@ function InfoCard({ icon: Icon, title, children, id }: { icon: typeof Target; ti
 }
 
 export default function Page() {
-  const { name, role } = siteConfig.owner;
+  const { name } = siteConfig.owner;
   return (
     <>
       <PageHero
@@ -61,21 +62,22 @@ export default function Page() {
             Read our <Link className="text-ember hover:underline" href="/copyright-policy">copyright policy</Link>.
           </p>
         </InfoCard>
-        <InfoCard icon={UserRound} title="Who Runs This Site" id="author">
+        <div id="author" className="scroll-mt-24">
           {name ? (
-            <p>
-              {siteConfig.name} is created and maintained by <strong className="text-fg">{name}</strong>
-              {role ? `, ${role}` : ""}. Questions or feedback are always welcome via our{" "}
-              <Link className="text-ember hover:underline" href="/contact">contact page</Link>.
-            </p>
+            <AuthorBox heading="Meet the Author" showLink={false} />
           ) : (
-            <p>
-              {siteConfig.name} is an independent project. Questions or feedback are welcome via our{" "}
-              <Link className="text-ember hover:underline" href="/contact">contact page</Link>.
-            </p>
+            <InfoCard icon={UserRound} title="Who Runs This Site">
+              <p>
+                {siteConfig.name} is an independent project. Questions or feedback are welcome via our{" "}
+                <Link className="text-ember hover:underline" href="/contact">contact page</Link>.
+              </p>
+            </InfoCard>
           )}
-          <p className="text-sm">{siteConfig.name} is not affiliated with, endorsed by or sponsored by YouTube or Google LLC.</p>
-        </InfoCard>
+        </div>
+        <p className="text-center text-sm text-muted">
+          Questions or feedback? Reach us via our <Link className="text-ember hover:underline" href="/contact">contact page</Link>.{" "}
+          {siteConfig.name} is not affiliated with, endorsed by or sponsored by YouTube or Google LLC.
+        </p>
       </div>
     </>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { AuthorBox } from "@/components/AuthorBox";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading, ToolsGrid } from "@/components/sections";
@@ -100,6 +101,9 @@ export default function Page() {
           </ul>
         </div>
       </article>
+      <div className="container-site mt-6">
+        <AuthorBox />
+      </div>
 
       <section className="container-site py-12">
         <SectionHeading title="Frequently Asked Questions" />

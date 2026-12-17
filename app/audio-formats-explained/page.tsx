@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
+import { AuthorBox } from "@/components/AuthorBox";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolsGrid } from "@/components/sections";
 import { FormatsIllustration } from "@/components/illustrations";
@@ -75,6 +76,9 @@ export default function Page() {
           <p>Video containers usually carry an AAC or Opus audio track. You can pull that audio out with <Link href="/mp4-to-mp3">MP4 to MP3</Link>.</p>
         </div>
       </article>
+      <div className="container-site mt-6">
+        <AuthorBox />
+      </div>
       <ToolsGrid />
     </>
   );

@@ -30,9 +30,22 @@ export const siteConfig = {
     address: "",
   },
   /**
+   * Contact page details. Edit these to match what you can actually promise.
+   * Leave `businessHours` empty to hide that card.
+   */
+  contact: {
+    responseTime: "Within 24 hours",
+    businessHours: "",
+    responseTimes: [
+      { label: "General inquiries", value: "Within 24 hours", fast: true },
+      { label: "Technical issues", value: "Within 24 hours", fast: true },
+      { label: "Partnership / press", value: "2–3 business days", fast: false },
+    ],
+  },
+  /**
    * Social profile URLs shown as icons in the footer.
    * Paste your full profile link (e.g. "https://www.facebook.com/yourpage").
-   * Leave a value empty ("") to hide that icon.
+   * An empty value ("") still shows the icon, just without a link.
    */
   social: {
     facebook: "",

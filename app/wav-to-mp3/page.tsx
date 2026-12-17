@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { FormatsIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/wav-to-mp3";
 const intro = "Shrink large WAV recordings into compact, high-quality MP3 files — up to 90% smaller, converted privately in your browser.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="WAV to MP3"
       title="WAV to MP3 Converter"
       intro={intro}
-      illustration={<FormatsIllustration className="w-full" />}
+      illustration={<HeroImage name="wav-to-mp3" />}
       converter={{
         extensions: ["wav"],
         dropTitle: "Drag & drop a WAV file here",

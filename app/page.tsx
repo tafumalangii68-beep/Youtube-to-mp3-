@@ -13,7 +13,9 @@ import {
   WhatIsSection,
 } from "@/components/HomeContent";
 import { JsonLd } from "@/components/JsonLd";
-import { HeroIllustration, LaptopIllustration } from "@/components/illustrations";
+import Image from "next/image";
+import { SiteImage } from "@/components/SiteImage";
+import { images } from "@/lib/images";
 import { homeFaqs } from "@/lib/faqs";
 import { faqSchema, pageMetadata, webAppSchema } from "@/lib/seo";
 
@@ -33,10 +35,22 @@ export default function HomePage() {
       <JsonLd data={[webAppSchema("YouTube to MP3 Converter", description, "/"), faqSchema(homeFaqs)]} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#5e2a1a] via-brown to-[#b3532a] pb-28 text-white dark:from-[#1f120c] dark:via-[#3a1d12] dark:to-[#6e3018]">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-terra/25 blur-3xl" />
-        <div className="container-site relative grid items-center gap-6 pt-10 md:grid-cols-[1.1fr_1fr] md:pt-14">
-          <div>
+      <section className="relative overflow-hidden bg-[#3f170b] pb-28 text-white">
+        {/* Full-bleed hero artwork; the illustration sits on the right, text on the left. */}
+        <Image
+          src={images.hero.src}
+          alt={images.hero.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[78%_center] md:object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[#3f170b]/75 md:bg-transparent md:bg-gradient-to-r md:from-[#3f170b] md:via-[#3f170b]/80 md:to-transparent"
+        />
+        <div className="container-site relative flex min-h-[340px] items-center pt-10 md:min-h-[460px] md:pt-14 lg:min-h-[500px]">
+          <div className="max-w-xl">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-terra px-3 py-1 text-xs font-semibold shadow-cta">
               <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Free Online Audio Converter
             </p>
@@ -59,7 +73,6 @@ export default function HomePage() {
               </li>
             </ul>
           </div>
-          <HeroIllustration className="mx-auto w-full max-w-md md:max-w-none" />
         </div>
       </section>
 
@@ -79,7 +92,7 @@ export default function HomePage() {
       {/* Why choose */}
       <section className="container-site py-12">
         <div className="grid items-center gap-8 overflow-hidden rounded-3xl bg-gradient-to-r from-peach to-beige p-6 sm:p-10 md:grid-cols-[1fr_1.3fr] dark:from-accent-soft dark:to-surface">
-          <LaptopIllustration className="mx-auto w-full max-w-sm" />
+          <SiteImage name="why-use" className="rounded-2xl shadow-card" sizes="(max-width: 768px) 90vw, 480px" />
           <div>
             <h2 className="section-title">Why Use Our YouTube to MP3 Converter?</h2>
             <ul className="mt-5 space-y-2.5">

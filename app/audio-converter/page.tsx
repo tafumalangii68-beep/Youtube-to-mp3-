@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { FormatsIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/audio-converter";
 const intro = "A free online audio converter for MP3 and WAV. Open FLAC, OGG, OPUS, AAC, M4A, WEBM and more, then save as MP3 or uncompressed WAV.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="Audio Converter"
       title="Audio Converter"
       intro={intro}
-      illustration={<FormatsIllustration className="w-full" />}
+      illustration={<HeroImage name="audio-converter" />}
       converter={{
         dropTitle: "Drag & drop an audio or video file",
         formatsHint: "MP3, WAV, FLAC, OGG, OPUS, AAC, M4A, MP4, WEBM, MOV",

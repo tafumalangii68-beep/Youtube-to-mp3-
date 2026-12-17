@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ContactForm } from "@/components/ContactForm";
+import { HeroImage } from "@/components/SiteImage";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -18,6 +19,7 @@ export default function Page() {
       <PageHero
         crumbs={[{ label: "Contact", href: "/contact" }]}
         title="Contact Us"
+        illustration={<HeroImage name="contact" />}
         intro={<p>Questions, feedback or found a bug? We’d love to hear from you. Many answers are already in our <Link href="/faq" className="font-semibold text-ember hover:underline">FAQ</Link>.</p>}
       />
       <div className="container-site grid max-w-5xl gap-6 py-10 md:grid-cols-[1fr_1.6fr]">

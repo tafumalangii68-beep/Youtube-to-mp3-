@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { HeroIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/youtube-to-wav";
 const intro = "Convert your own YouTube videos to lossless WAV audio. Download the original from YouTube Studio, drop it here and get uncompressed WAV for editing.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="YouTube to WAV"
       title="YouTube to WAV Converter"
       intro={intro}
-      illustration={<HeroIllustration className="w-full" />}
+      illustration={<HeroImage name="youtube-to-wav" />}
       converter={{
         dropTitle: "Drag & drop your video file here",
         chooseLabel: "Choose Video File",

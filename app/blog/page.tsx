@@ -1,10 +1,10 @@
 import { PageHero } from "@/components/PageHero";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCard } from "@/components/blog/PostCard";
-import { HeadphonesIllustration } from "@/components/illustrations";
 import { sortedPosts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
+import { HeroImage } from "@/components/SiteImage";
 
 const description = "Tutorials and tips about MP3 conversion, audio quality, bitrates and file formats from the YouTube to MP3 team.";
 
@@ -27,7 +27,7 @@ export default function Page() {
         crumbs={[{ label: "Blog", href: "/blog" }]}
         title="Blog"
         intro={<p>Practical tutorials and tips to help you convert, compress and get the best sound from your audio files.</p>}
-        illustration={<HeadphonesIllustration className="w-full" />}
+        illustration={<HeroImage name="blog" />}
       />
       <section className="container-site py-10" aria-label="Articles">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

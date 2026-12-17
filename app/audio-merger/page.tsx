@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { FormatsIllustration } from "@/components/illustrations";
 import { AudioMerger } from "@/components/tools/AudioMerger";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/audio-merger";
 const intro = "Join multiple audio files into one MP3, WAV or OGG. Reorder tracks, add gaps between them and download the merged file — free and private.";
@@ -20,7 +20,7 @@ export default function Page() {
       label="Audio Merger"
       title="Audio Merger"
       intro={intro}
-      illustration={<FormatsIllustration className="w-full" />}
+      illustration={<HeroImage name="audio-merger" />}
       tool={<AudioMerger />}
       howTitle="How to Merge Audio Files"
       steps={[

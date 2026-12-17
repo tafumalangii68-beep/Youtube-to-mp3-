@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, CircleAlert, CloudUpload, FileAudio, RotateCcw, Upload, X } from "lucide-react";
+import { ArrowRight, CircleAlert, FileAudio, RotateCcw, Upload, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { AudioPlayer } from "./AudioPlayer";
+import { SiteImage } from "@/components/SiteImage";
 import { YoutubeInfo } from "./YoutubeInfo";
 import {
   ALL_INPUT_EXTENSIONS,
@@ -256,7 +257,7 @@ export function Converter({
                 </>
               ) : (
                 <>
-                  <CloudUpload className="h-14 w-14 text-ember" strokeWidth={1.5} aria-hidden="true" />
+                  <SiteImage name="empty-upload" decorative sizes="96px" className="mx-auto max-w-24 rounded-xl" />
                   <p className="mt-3 font-display text-lg font-semibold text-fg">{dropTitle}</p>
                   <p className="text-sm text-muted">or click to browse files</p>
                   <label htmlFor={`${ids}-file`} className="btn-primary mt-4 cursor-pointer">

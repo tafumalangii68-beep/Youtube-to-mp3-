@@ -3,8 +3,8 @@ import { PageHero } from "@/components/PageHero";
 import { AuthorBox } from "@/components/AuthorBox";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolsGrid } from "@/components/sections";
-import { FormatsIllustration } from "@/components/illustrations";
 import { articleSchema, pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/audio-formats-explained";
 const description =
@@ -29,7 +29,7 @@ export default function Page() {
         crumbs={[{ label: "Audio Formats Explained", href: path }]}
         title="Audio Formats Explained"
         intro={<p>A plain-English guide to the most common audio formats — what they are, how they differ and when to use each one.</p>}
-        illustration={<FormatsIllustration className="w-full" />}
+        illustration={<HeroImage name="formats" />}
       />
       <article className="container-site mt-8">
         <div className="card prose-site p-6 sm:p-8">

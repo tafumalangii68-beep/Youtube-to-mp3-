@@ -19,28 +19,43 @@ export function socialLinks() {
     .map((k) => ({ key: k, url: siteConfig.social[k], ...icons[k] }));
 }
 
-/** Footer social icons. Only networks with a URL in site-config are shown. */
+/**
+ * Footer social icons. All networks are always shown; an icon becomes a clickable
+ * link as soon as its URL is filled in `siteConfig.social`.
+ */
 export function SocialIcons() {
-  const links = socialLinks();
-  if (!links.length) return null;
+  const cls = "grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white/80 transition";
   return (
     <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Follow us">
-      {links.map((l) => (
-        <li key={l.key}>
-          <a
-            href={l.url}
-            target="_blank"
-            rel="noopener noreferrer me"
-            aria-label={`${siteConfig.name} on ${l.label}`}
-            title={l.label}
-            className="grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white/80 transition hover:-translate-y-0.5 hover:bg-terra hover:text-white"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              {l.svg}
-            </svg>
-          </a>
-        </li>
-      ))}
+      {(Object.keys(icons) as Network[]).map((key) => {
+        const { label, svg } = icons[key];
+        const url = siteConfig.social[key];
+        const glyph = (
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {svg}
+          </svg>
+        );
+        return (
+          <li key={key}>
+            {url ? (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer me"
+                aria-label={`${siteConfig.name} on ${label}`}
+                title={label}
+                className={`${cls} hover:-translate-y-0.5 hover:bg-terra hover:text-white`}
+              >
+                {glyph}
+              </a>
+            ) : (
+              <span role="img" aria-label={label} title={label} className={cls}>
+                {glyph}
+              </span>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }

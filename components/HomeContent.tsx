@@ -2,22 +2,20 @@ import Link from "next/link";
 import {
   AudioLines,
   BookOpen,
-  Briefcase,
   Check,
   Gauge,
-  GraduationCap,
   Headphones,
   Lightbulb,
-  Mic,
   MonitorSmartphone,
   Moon,
   Scale,
   ShieldCheck,
   Sparkles,
-  Video,
   X,
   type LucideIcon,
 } from "lucide-react";
+import { SiteImage } from "./SiteImage";
+import type { ImageName } from "@/lib/images";
 import { SectionHeading } from "./sections";
 
 /* ---------- What is a YouTube to MP3 converter ---------- */
@@ -209,6 +207,20 @@ export function FeaturesSection() {
   return (
     <section className="container-site py-12">
       <SectionHeading title="Key Features of Our MP3 Converter" subtitle="Everything you need to convert audio quickly, safely and in great quality." />
+      <div className="mb-6 grid gap-4 sm:grid-cols-2">
+        <figure className="card overflow-hidden">
+          <SiteImage name="devices" sizes="(max-width: 640px) 90vw, 560px" className="aspect-[16/9] object-cover" />
+          <figcaption className="p-4 text-sm text-muted">
+            <strong className="text-fg">Works everywhere</strong> — Windows, Mac, Android and iPhone, right in your browser.
+          </figcaption>
+        </figure>
+        <figure className="card overflow-hidden">
+          <SiteImage name="privacy" sizes="(max-width: 640px) 90vw, 560px" className="aspect-[16/9] object-cover" />
+          <figcaption className="p-4 text-sm text-muted">
+            <strong className="text-fg">Private by design</strong> — your files are converted on your device and never uploaded.
+          </figcaption>
+        </figure>
+      </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {features.map(({ icon: Icon, title, text }) => (
           <li key={title} className="card flex gap-4 p-5">
@@ -227,11 +239,11 @@ export function FeaturesSection() {
 }
 
 /* ---------- Who it's for ---------- */
-const audiences: { icon: LucideIcon; title: string; text: string }[] = [
-  { icon: Video, title: "Content Creators", text: "Turn your YouTube videos into podcast episodes, audiograms and audio clips." },
-  { icon: Mic, title: "Podcasters", text: "Export recordings to compact MP3 files that every podcast host accepts." },
-  { icon: GraduationCap, title: "Students & Teachers", text: "Convert recorded lectures and lessons into audio for revision on the go." },
-  { icon: Briefcase, title: "Professionals", text: "Save meeting and webinar recordings as lightweight audio for notes and sharing." },
+const audiences: { image: ImageName; title: string; text: string }[] = [
+  { image: "audience-creators", title: "Content Creators", text: "Turn your YouTube videos into podcast episodes, audiograms and audio clips." },
+  { image: "audience-podcasters", title: "Podcasters", text: "Export recordings to compact MP3 files that every podcast host accepts." },
+  { image: "audience-students", title: "Students & Teachers", text: "Convert recorded lectures and lessons into audio for revision on the go." },
+  { image: "audience-professionals", title: "Professionals", text: "Save meeting and webinar recordings as lightweight audio for notes and sharing." },
 ];
 
 export function AudienceSection() {
@@ -239,13 +251,13 @@ export function AudienceSection() {
     <section className="container-site py-12">
       <SectionHeading title="Who Is This Converter For?" subtitle="Built for anyone who works with their own audio and video files." />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {audiences.map(({ icon: Icon, title, text }) => (
-          <li key={title} className="card p-5 text-center">
-            <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gradient-to-b from-peach to-beige text-ember dark:from-accent-soft dark:to-surface">
-              <Icon className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <h3 className="mt-3 font-display font-bold text-fg">{title}</h3>
-            <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
+        {audiences.map(({ image, title, text }) => (
+          <li key={title} className="card overflow-hidden text-center">
+            <SiteImage name={image} sizes="(max-width: 640px) 90vw, 280px" className="aspect-[4/3] object-cover" />
+            <div className="p-5">
+              <h3 className="font-display font-bold text-fg">{title}</h3>
+              <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
+            </div>
           </li>
         ))}
       </ul>

@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <LegalPage title="Privacy Policy" path="/privacy-policy">
+    <LegalPage title="Privacy Policy" path="/privacy-policy" image="privacy">
       <h2>Summary</h2>
       <p>
         {siteConfig.name} is designed to collect as little information as possible. <strong>The files you convert are processed

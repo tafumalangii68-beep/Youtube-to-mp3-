@@ -6,7 +6,6 @@ import {
   Combine,
   FileAudio,
   Minimize2,
-  Download,
   FileMusic,
   FileVideo,
   Infinity as InfinityIcon,
@@ -14,11 +13,11 @@ import {
   Music,
   RefreshCw,
   ShieldCheck,
-  SlidersHorizontal,
-  Upload,
   Zap,
   type LucideIcon,
 } from "lucide-react";
+import { SiteImage } from "./SiteImage";
+import type { ImageName } from "@/lib/images";
 
 export function SectionHeading({ title, subtitle, as: Tag = "h2" }: { title: string; subtitle?: string; as?: "h2" | "h3" }) {
   return (
@@ -99,7 +98,7 @@ export function ToolsGrid({ exclude, title = "Other Audio Tools", subtitle = "Mo
 
 export type Step = { title: string; text: string };
 
-const stepIcons = [Upload, SlidersHorizontal, Download];
+const stepImages: ImageName[] = ["step-upload", "step-settings", "step-download"];
 
 export function HowItWorks({
   title = "How It Works",
@@ -119,11 +118,11 @@ export function HowItWorks({
       <SectionHeading title={title} subtitle={subtitle} />
       <ol className="grid gap-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-start">
         {steps.map((s, i) => {
-          const Icon = stepIcons[i] ?? Download;
+          const image = stepImages[i] ?? "step-download";
           return [
             <li key={s.title} className="text-center">
-              <span className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-gradient-to-b from-peach to-beige shadow-card dark:from-accent-soft dark:to-surface">
-                <Icon className="h-10 w-10 text-ember" strokeWidth={1.6} aria-hidden="true" />
+              <span className="mx-auto block h-28 w-28 overflow-hidden rounded-full bg-peach shadow-card ring-4 ring-surface">
+                <SiteImage name={image} decorative sizes="112px" className="h-full object-cover" />
               </span>
               <h3 className="mt-4 font-display text-lg font-bold text-fg">{s.title}</h3>
               <p className="mx-auto mt-1 max-w-[16rem] text-sm text-muted">{s.text}</p>

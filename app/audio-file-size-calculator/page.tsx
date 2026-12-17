@@ -3,9 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading, ToolsGrid } from "@/components/sections";
-import { CalculatorIllustration } from "@/components/illustrations";
 import { FileSizeCalculator } from "@/components/tools/FileSizeCalculator";
 import { faqSchema, pageMetadata, webAppSchema } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/audio-file-size-calculator";
 const description =
@@ -27,7 +27,7 @@ export default function Page() {
         crumbs={[{ label: "Audio File Size Calculator", href: path }]}
         title="Audio File Size Calculator"
         intro={<p>Estimate the file size of an audio file based on its duration, bitrate, and format.</p>}
-        illustration={<CalculatorIllustration className="w-full" />}
+        illustration={<HeroImage name="calculator" />}
       />
       <div className="container-site pt-8">
         <FileSizeCalculator />

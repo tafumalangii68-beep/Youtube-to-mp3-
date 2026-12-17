@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Layers, ShieldCheck, Target, UserRound } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { AuthorBox } from "@/components/AuthorBox";
-import { LaptopIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
+import { HeroImage } from "@/components/SiteImage";
 
 export const metadata = pageMetadata({
   title: "About Us",
@@ -34,7 +34,7 @@ export default function Page() {
         crumbs={[{ label: "About", href: "/about" }]}
         title="About Us"
         intro={<p>Learn more about YouTube to MP3 and our mission to provide simple, useful, and free audio tools for everyone.</p>}
-        illustration={<LaptopIllustration className="w-full" />}
+        illustration={<HeroImage name="about" />}
       />
       <div className="container-site max-w-4xl space-y-5 py-10">
         <InfoCard icon={Target} title="Our Mission">

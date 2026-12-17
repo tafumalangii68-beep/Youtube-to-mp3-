@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { HeadphonesIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/audio-compressor";
 const intro = "Reduce audio file size online for free. Shrink MP3, WAV, M4A and other files with a lower bitrate or mono output — perfect for email, WhatsApp and uploads.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="Audio Compressor"
       title="Audio Compressor"
       intro={intro}
-      illustration={<HeadphonesIllustration className="w-full" />}
+      illustration={<HeroImage name="audio-compressor" />}
       converter={{
         dropTitle: "Drag & drop an audio file to compress",
         chooseLabel: "Choose Audio File",

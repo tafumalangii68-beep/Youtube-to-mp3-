@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { FormatsIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/mp3-to-ogg";
 const intro = "Convert MP3 to OGG (Opus) online. Get smaller files with excellent quality for web apps, voice apps and open-source software — free and private.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="MP3 to OGG"
       title="MP3 to OGG Converter"
       intro={intro}
-      illustration={<FormatsIllustration className="w-full" />}
+      illustration={<HeroImage name="mp3-to-ogg" />}
       converter={{
         dropTitle: "Drag & drop an MP3 file here",
         chooseLabel: "Choose MP3 File",

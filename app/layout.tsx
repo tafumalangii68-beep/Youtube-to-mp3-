@@ -16,8 +16,13 @@ export const metadata: Metadata = {
   title: { default: `${siteConfig.name} Converter – Free Online MP3 Converter`, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  openGraph: { siteName: siteConfig.name, type: "website", locale: siteConfig.locale },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    siteName: siteConfig.name,
+    type: "website",
+    locale: siteConfig.locale,
+    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: siteConfig.name }],
+  },
+  twitter: { card: "summary_large_image", images: ["/images/og-image.jpg"] },
   formatDetection: { telephone: false },
 };
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { ClapperIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/mp4-to-mp3";
 const intro = "Convert MP4 videos to high-quality MP3 audio online. Fast, free, and easy — and your video never leaves your device.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="MP4 to MP3"
       title="MP4 to MP3 Converter"
       intro={intro}
-      illustration={<ClapperIllustration className="w-full" />}
+      illustration={<HeroImage name="mp4-to-mp3" />}
       converter={{
         extensions: ["mp4", "m4v", "mov", "webm", "3gp"],
         dropTitle: "Drag & drop an MP4 file here",

@@ -22,7 +22,7 @@ export function PageHero({
           </h1>
           <div className="mt-3 max-w-xl text-[15px] leading-7 text-muted">{intro}</div>
         </div>
-        {illustration && <div className="mx-auto w-full max-w-[220px] sm:max-w-[260px] md:ml-auto">{illustration}</div>}
+        {illustration && <div className="mx-auto w-full max-w-[240px] sm:max-w-[280px] md:mr-0 md:ml-auto md:max-w-[320px]">{illustration}</div>}
       </div>
     </section>
   );

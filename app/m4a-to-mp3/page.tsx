@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ToolPage } from "@/components/ToolPage";
-import { HeadphonesIllustration } from "@/components/illustrations";
 import { pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
 
 const path = "/m4a-to-mp3";
 const intro = "Convert M4A files from iPhone Voice Memos, iTunes or GarageBand into universally compatible MP3 audio — free and private.";
@@ -19,7 +19,7 @@ export default function Page() {
       label="M4A to MP3"
       title="M4A to MP3 Converter"
       intro={intro}
-      illustration={<HeadphonesIllustration className="w-full" />}
+      illustration={<HeroImage name="m4a-to-mp3" />}
       converter={{
         extensions: ["m4a", "aac", "mp4"],
         dropTitle: "Drag & drop an M4A file here",

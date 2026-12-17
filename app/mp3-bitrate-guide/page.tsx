@@ -4,8 +4,9 @@ import { AuthorBox } from "@/components/AuthorBox";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionHeading, ToolsGrid } from "@/components/sections";
-import { HeadphonesIllustration, Waveform } from "@/components/illustrations";
 import { articleSchema, faqSchema, pageMetadata } from "@/lib/seo";
+import { HeroImage } from "@/components/SiteImage";
+import { Waveform } from "@/components/illustrations";
 
 const path = "/mp3-bitrate-guide";
 const description =
@@ -36,7 +37,7 @@ export default function Page() {
         crumbs={[{ label: "MP3 Bitrate Guide", href: path }]}
         title="MP3 Bitrate Guide"
         intro={<p>Learn what MP3 bitrate means, how it affects audio quality and file size, and which bitrate is best for your needs.</p>}
-        illustration={<HeadphonesIllustration className="w-full" />}
+        illustration={<HeroImage name="bitrate-guide" />}
       />
       <div className="container-site -mt-6 hidden sm:block" aria-hidden="true">
         <svg viewBox="0 0 800 50" className="h-12 w-full max-w-2xl">

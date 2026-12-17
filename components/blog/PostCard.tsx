@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, AudioWaveform, Calendar, Clock, Headphones, Mic, Video } from "lucide-react";
 import { formatDate, readingMinutes, type Post } from "@/lib/blog";
+import { SiteImage } from "@/components/SiteImage";
 
 const icons = { video: Video, headphones: Headphones, mic: Mic, waves: AudioWaveform };
 const gradients = {
@@ -11,6 +12,12 @@ const gradients = {
 };
 
 export function PostCover({ post, className = "" }: { post: Post; className?: string }) {
+  if (post.image)
+    return (
+      <div className={`overflow-hidden bg-peach ${className}`}>
+        <SiteImage name={post.image} decorative sizes="(max-width: 768px) 100vw, 900px" className="h-full object-cover" />
+      </div>
+    );
   const Icon = icons[post.icon];
   return (
     <div className={`relative grid place-items-center overflow-hidden bg-gradient-to-br ${gradients[post.icon]} ${className}`} aria-hidden="true">

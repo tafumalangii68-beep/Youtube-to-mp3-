@@ -2,6 +2,8 @@
  * Blog posts. To add a post, append an object to `posts`.
  * Inline formatting in text: **bold** and [link text](/path).
  */
+import type { ImageName } from "./images";
+
 export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
@@ -19,6 +21,8 @@ export type Post = {
   updated?: string;
   category: "How-To" | "Audio Quality" | "Guides" | "Audio Science";
   icon: "video" | "headphones" | "mic" | "waves";
+  /** Cover image name from lib/images.ts (falls back to the icon cover). */
+  image?: ImageName;
   body: Block[];
 };
 
@@ -31,6 +35,7 @@ export const posts: Post[] = [
     date: "2026-12-18",
     category: "Audio Science",
     icon: "waves",
+    image: "blog-speed-of-voice",
     body: [
       { type: "p", text: "“The speed of voice” can mean two different things: **how fast your voice travels** from your mouth to someone’s ear, or **how fast you speak**. Both matter if you record, edit or convert audio, so this guide covers each one." },
       { type: "h2", text: "How fast does your voice travel?" },
@@ -73,6 +78,7 @@ export const posts: Post[] = [
     date: "2026-12-18",
     category: "How-To",
     icon: "video",
+    image: "blog-own-videos",
     body: [
       { type: "p", text: "If you run a YouTube channel, your videos are a goldmine of audio content. Interviews can become podcast episodes, tutorials can become audio lessons, and music performances can become tracks for your fans. The good news: getting MP3 audio from **your own** uploads is quick, free and fully within YouTube’s rules." },
       { type: "h2", text: "Why creators convert their videos to MP3" },
@@ -117,6 +123,7 @@ export const posts: Post[] = [
     date: "2026-12-18",
     category: "Audio Quality",
     icon: "headphones",
+    image: "blog-bitrate",
     body: [
       { type: "p", text: "Few audio questions start more arguments than “128 or 320?”. The honest answer is: **it depends on what you’re listening to and what you’re listening with.** Here’s what actually changes between bitrates, and how to choose without overthinking it." },
       { type: "h2", text: "What bitrate means" },
@@ -160,6 +167,7 @@ export const posts: Post[] = [
     date: "2026-12-18",
     category: "Guides",
     icon: "mic",
+    image: "blog-voice-memos",
     body: [
       { type: "p", text: "The iPhone Voice Memos app is perfect for recording interviews, lectures, song ideas and meetings. But it saves recordings as **M4A** files, which some websites, Windows apps, car stereos and older devices don’t accept. Converting them to MP3 fixes that in seconds." },
       { type: "h2", text: "Step 1: Get the recording off your iPhone" },

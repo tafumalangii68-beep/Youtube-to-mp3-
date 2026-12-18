@@ -24,14 +24,17 @@ export function socialLinks() {
  * link as soon as its URL is filled in `siteConfig.social`.
  */
 export function SocialIcons() {
-  const cls = "grid h-8 w-8 place-items-center rounded-full bg-white/[0.08] text-[#D6C2B9] ring-1 ring-white/10 transition duration-200";
+  const cls =
+    "grid h-10 w-10 xl:h-9 xl:w-9 place-items-center rounded-full bg-[#2e0f03]/60 text-white ring-1 ring-[#E77A35]/70 shadow-[0_0_14px_-4px_rgba(231,122,53,0.6)] transition duration-200";
+  // Pinterest is only shown once a link is set; the others are always shown.
+  const shown = (Object.keys(icons) as Network[]).filter((k) => k !== "pinterest" || siteConfig.social[k]);
   return (
-    <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Follow us">
-      {(Object.keys(icons) as Network[]).map((key) => {
+    <ul className="mt-6 flex flex-wrap gap-2 xl:gap-1.5" aria-label="Follow us">
+      {shown.map((key) => {
         const { label, svg } = icons[key];
         const url = siteConfig.social[key];
         const glyph = (
-          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {svg}
           </svg>
         );
@@ -44,7 +47,7 @@ export function SocialIcons() {
                 rel="noopener noreferrer me"
                 aria-label={`${siteConfig.name} on ${label}`}
                 title={label}
-                className={`${cls} hover:-translate-y-0.5 hover:bg-[#E77A35] hover:text-white hover:ring-[#E77A35]`}
+                className={`${cls} hover:-translate-y-0.5 hover:bg-[#E77A35] hover:ring-[#E77A35]`}
               >
                 {glyph}
               </a>

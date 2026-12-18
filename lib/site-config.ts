@@ -10,7 +10,7 @@
 export const siteConfig = {
   name: "YouTube to MP3",
   /** Replace with your real domain, e.g. "https://www.yourdomain.com" */
-  url: "https://www.example.com",
+  url: "https://youtube-to-mp3-mu.vercel.app",
   locale: "en_US",
   description:
     "Free online YouTube to MP3 converter for your own audio and video files. Convert MP4, WAV, M4A and more to high-quality MP3 right in your browser — no uploads, no sign-up.",

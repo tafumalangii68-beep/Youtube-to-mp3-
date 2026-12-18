@@ -3,6 +3,8 @@ import { BadgeCheck, Check, Clock, Gift, Zap } from "lucide-react";
 import { Converter } from "@/components/tools/Converter";
 import { Benefits, HowItWorks, SectionHeading, ToolsGrid } from "@/components/sections";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PostCard } from "@/components/blog/PostCard";
+import { sortedPosts } from "@/lib/blog";
 import {
   AudienceSection,
   FeaturesSection,
@@ -129,6 +131,23 @@ export default function HomePage() {
       <FeaturesSection />
       <AudienceSection />
       <TipsAndLegalSection />
+
+      {/* Latest articles */}
+      <section className="container-site py-12">
+        <SectionHeading title="Latest from the Blog" subtitle="Practical guides to get the best sound from your audio files." />
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {sortedPosts.map((p) => (
+            <li key={p.slug}>
+              <PostCard post={p} as="h3" />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-center text-sm">
+          <Link href="/blog" className="font-semibold text-ember hover:underline">
+            View all articles →
+          </Link>
+        </p>
+      </section>
 
       {/* FAQ */}
       <section className="container-site py-12">

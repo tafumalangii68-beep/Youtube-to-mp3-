@@ -36,6 +36,11 @@ export function pageMetadata({ title, description, path, absoluteTitle, noIndex 
 
 export type Faq = { q: string; a: string };
 
+/** Removes the **bold** and [text](/link) markup used in FAQ answers. */
+export function plainText(text: string) {
+  return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+}
+
 export function faqSchema(faqs: Faq[]) {
   return {
     "@context": "https://schema.org",
@@ -43,7 +48,7 @@ export function faqSchema(faqs: Faq[]) {
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
     })),
   };
 }

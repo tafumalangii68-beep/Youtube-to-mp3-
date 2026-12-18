@@ -25,16 +25,16 @@ export function socialLinks() {
  */
 export function SocialIcons() {
   const cls =
-    "grid h-10 w-10 xl:h-9 xl:w-9 place-items-center rounded-full bg-[#2e0f03]/60 text-white ring-1 ring-[#E77A35]/70 shadow-[0_0_14px_-4px_rgba(231,122,53,0.6)] transition duration-200";
+    "grid h-9 w-9 xl:h-8 xl:w-8 place-items-center rounded-full bg-[#2e0f03]/60 text-white ring-1 ring-[#E77A35]/70 shadow-[0_0_14px_-4px_rgba(231,122,53,0.6)] transition duration-200";
   // Pinterest is only shown once a link is set; the others are always shown.
   const shown = (Object.keys(icons) as Network[]).filter((k) => k !== "pinterest" || siteConfig.social[k]);
   return (
-    <ul className="mt-6 flex flex-wrap gap-2 xl:gap-1.5" aria-label="Follow us">
+    <ul className="mt-4 flex flex-wrap gap-2 xl:gap-1.5" aria-label="Follow us">
       {shown.map((key) => {
         const { label, svg } = icons[key];
         const url = siteConfig.social[key];
         const glyph = (
-          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             {svg}
           </svg>
         );

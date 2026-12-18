@@ -15,8 +15,8 @@ const divider =
 
 function Heading({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
   return (
-    <h2 className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-[#E77A35]/60 bg-gradient-to-b from-[#6b2a0e]/80 to-[#3f1505]/80 py-2 pr-5 pl-3.5 font-display text-base font-bold text-white shadow-[0_0_18px_-6px_rgba(231,122,53,0.55)]">
-      <Icon className="h-5 w-5 text-[#E77A35]" aria-hidden="true" />
+    <h2 className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-[#E77A35]/60 bg-gradient-to-b from-[#6b2a0e]/80 to-[#3f1505]/80 py-1.5 pr-4 pl-3 font-display text-sm font-bold text-white shadow-[0_0_18px_-6px_rgba(231,122,53,0.55)]">
+      <Icon className="h-4 w-4 text-[#E77A35]" aria-hidden="true" />
       {children}
     </h2>
   );
@@ -24,11 +24,11 @@ function Heading({ icon: Icon, children }: { icon: LucideIcon; children: React.R
 
 function LinkList({ links, chevrons = false }: { links: NavLink[]; chevrons?: boolean }) {
   return (
-    <ul className="space-y-3 text-[15px] xl:text-sm 2xl:text-[15px]">
+    <ul className="space-y-2 text-sm">
       {links.map((l) => (
         <li key={l.href}>
           <Link href={l.href} className={`group inline-flex items-center gap-2 xl:whitespace-nowrap ${linkCls}`}>
-            {chevrons && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#D6C2B9] transition group-hover:translate-x-0.5 group-hover:text-[#E77A35]" aria-hidden="true" />}
+            {chevrons && <ChevronRight className="h-3 w-3 shrink-0 text-[#D6C2B9] transition group-hover:translate-x-0.5 group-hover:text-[#E77A35]" aria-hidden="true" />}
             {l.label}
           </Link>
         </li>
@@ -43,7 +43,7 @@ function MiniWave() {
   return (
     <span className="hidden items-center gap-[3px] lg:flex" aria-hidden="true">
       {bars.map((h, i) => (
-        <span key={i} className="w-[3px] rounded-full bg-[#E77A35]/80" style={{ height: `${h * 2}px` }} />
+        <span key={i} className="w-[3px] rounded-full bg-[#E77A35]/80" style={{ height: `${Math.round(h * 1.5)}px` }} />
       ))}
     </span>
   );
@@ -54,21 +54,21 @@ export function Footer() {
   const half = Math.ceil(toolLinks.length / 2);
 
   return (
-    <footer className="relative mt-16 overflow-hidden bg-[#461804] text-white">
+    <footer className="relative mt-12 overflow-hidden bg-[#461804] text-white">
       {/* Decorative top band: glowing wave, play tile, waveform and headphones */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-[url('/images/footer-wave.webp')] bg-cover bg-top sm:h-[6.9vw] sm:bg-[length:100%_auto] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[url('/images/footer-wave.webp')] bg-cover bg-top sm:h-[min(5.5vw,96px)] sm:bg-[length:100%_auto] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(231,122,53,0.12),transparent_60%)]" />
 
-      <div className={`${wrap} relative grid grid-cols-2 gap-x-6 gap-y-10 pt-24 pb-10 sm:pt-[max(6rem,7.5vw)] md:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] xl:gap-x-8 2xl:gap-x-12`}>
+      <div className={`${wrap} relative grid grid-cols-2 gap-x-6 gap-y-8 pt-16 pb-7 sm:pt-[max(4.5rem,min(6vw,104px))] md:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] xl:gap-x-8 2xl:gap-x-12`}>
         {/* Brand */}
         <div className="col-span-2 md:col-span-4 xl:col-span-1">
-          <Logo className="[&_img]:h-11 [&>span]:text-2xl [&>span]:whitespace-nowrap" />
-          <p className="mt-5 max-w-sm text-[15px] leading-7 text-[#F3DED2]">{siteConfig.tagline}</p>
-          <p className="mt-4 flex max-w-sm items-start gap-2.5 text-[13px] leading-5 text-[#D6C2B9]">
-            <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0 text-[#E77A35]" aria-hidden="true" />
+          <Logo className="[&_img]:h-9 [&>span]:text-xl [&>span]:whitespace-nowrap" />
+          <p className="mt-3 max-w-sm text-sm leading-6 text-[#F3DED2]">{siteConfig.tagline}</p>
+          <p className="mt-3 flex max-w-sm items-start gap-2 text-xs leading-5 text-[#D6C2B9]">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E77A35]" aria-hidden="true" />
             Not affiliated with, endorsed by or sponsored by YouTube or Google LLC.
           </p>
           <SocialIcons />
@@ -102,16 +102,16 @@ export function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className={`${wrap} relative pb-8`}>
-        <div className="relative flex flex-col items-center gap-4 rounded-3xl border border-[#E77A35]/60 bg-gradient-to-r from-[#7a2a08]/70 via-[#4d1b05]/80 to-[#6b2508]/70 px-5 py-5 shadow-[0_0_28px_-8px_rgba(231,122,53,0.6)] sm:rounded-full sm:px-8 md:flex-row md:justify-between md:py-4 md:pr-20">
+      <div className={`${wrap} relative pb-6`}>
+        <div className="relative flex flex-col items-center gap-3 rounded-3xl border border-[#E77A35]/50 bg-gradient-to-r from-[#7a2a08]/70 via-[#4d1b05]/80 to-[#6b2508]/70 px-5 py-4 shadow-[0_0_22px_-8px_rgba(231,122,53,0.55)] sm:rounded-full sm:px-6 md:flex-row md:justify-between md:py-2.5 md:pr-16">
           <div className="flex items-center gap-3 text-center md:text-left">
-            <Headphones className="hidden h-8 w-8 shrink-0 text-[#E77A35] sm:block" aria-hidden="true" />
-            <p className="text-sm text-[#F3DED2] sm:text-[15px]">
+            <Headphones className="hidden h-6 w-6 shrink-0 text-[#E77A35] sm:block" aria-hidden="true" />
+            <p className="text-[13px] text-[#F3DED2] sm:text-sm">
               © {year} {siteConfig.name} Converter. All rights reserved.
             </p>
           </div>
           <MiniWave />
-          <div className="flex items-center gap-5 text-sm sm:text-[15px]">
+          <div className="flex items-center gap-4 text-[13px] sm:text-sm">
             <Link href="/sitemap.xml" className={`inline-flex items-center gap-2 ${linkCls}`}>
               <Network className="h-4 w-4 text-[#E77A35]" aria-hidden="true" /> Sitemap
             </Link>
@@ -121,7 +121,7 @@ export function Footer() {
               <CookieSettingsButton className={linkCls} />
             </span>
           </div>
-          <div className="md:absolute md:top-1/2 md:right-2 md:-translate-y-1/2">
+          <div className="md:absolute md:top-1/2 md:right-1.5 md:-translate-y-1/2">
             <FooterBackToTop />
           </div>
         </div>

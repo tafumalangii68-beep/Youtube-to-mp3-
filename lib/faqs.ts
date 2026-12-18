@@ -4,27 +4,27 @@ import { siteConfig } from "./site-config";
 export const homeFaqs: Faq[] = [
   {
     q: "Is this YouTube to MP3 converter free to use?",
-    a: "Yes. Every tool on this website is completely free. There is no sign-up, no watermark and no limit on the number of files you convert.",
+    a: "Yes. Every tool on this website is completely free — from the [MP4 to MP3 converter](/mp4-to-mp3) to the [audio compressor](/audio-compressor) and [audio merger](/audio-merger). There is no sign-up, no watermark and no limit on the number of files you convert.",
   },
   {
     q: "Can I convert any YouTube video to MP3?",
-    a: "No. This site does not download from YouTube. YouTube's Terms of Service do not allow downloading videos unless YouTube provides a download option, and many videos are protected by copyright. If you own a video, download your original file from YouTube Studio (or use the file you uploaded) and convert it here.",
+    a: "No. This site does not download from YouTube. YouTube's Terms of Service do not allow downloading videos unless YouTube provides a download option, and many videos are protected by copyright. If you own a video, download your original file from YouTube Studio (or use the file you uploaded) and convert it here. Our [step-by-step guide](/blog/convert-your-own-youtube-videos-to-mp3) shows how.",
   },
   {
     q: "What file formats are supported?",
-    a: "You can convert MP4, WAV, M4A, AAC, MP3, FLAC, OGG, OPUS, WEBM and MOV files, as long as your browser can decode the audio track. The output can be MP3 (32–320 kbps) or uncompressed WAV.",
+    a: "You can convert MP4, WAV, M4A, AAC, MP3, FLAC, OGG, OPUS, WEBM and MOV files, as long as your browser can decode the audio track. The output can be MP3 (32–320 kbps), uncompressed WAV or [OGG Opus](/mp3-to-ogg). See [audio formats explained](/audio-formats-explained) for the differences.",
   },
   {
     q: "What is the best MP3 bitrate?",
-    a: "320 kbps gives the best MP3 quality and is ideal for music. 192 kbps is a good balance of size and quality, while 96–128 kbps is fine for speech, podcasts and audiobooks.",
+    a: "320 kbps gives the best MP3 quality and is ideal for music. 192 kbps is a good balance of size and quality, while 96–128 kbps is fine for speech, podcasts and audiobooks. Read the full [MP3 bitrate guide](/mp3-bitrate-guide) or compare [128 vs 320 kbps](/blog/128-vs-320-kbps-mp3).",
   },
   {
     q: "Are my files private?",
-    a: "Yes. Conversion runs entirely inside your web browser. Your files are never uploaded to a server, so nobody else can access them.",
+    a: "Yes. Conversion runs entirely inside your web browser. Your files are never uploaded to a server, so nobody else can access them. Details are in our [privacy policy](/privacy-policy).",
   },
   {
     q: "What is the maximum file size?",
-    a: `You can convert files up to ${siteConfig.maxFileSizeMB} MB. Very long files need a lot of memory, so on phones and older computers smaller files convert more reliably.`,
+    a: `You can convert files up to ${siteConfig.maxFileSizeMB} MB. Very long files need a lot of memory, so on phones and older computers smaller files convert more reliably. Estimate sizes first with the [audio file size calculator](/audio-file-size-calculator).`,
   },
   {
     q: "How long does a conversion take?",
@@ -60,11 +60,11 @@ export const faqPageFaqs: { category: string; items: Faq[] }[] = [
       homeFaqs[3],
       {
         q: "Will converting to MP3 improve the audio quality?",
-        a: "No. Converting can keep quality but never add it. If your source is a low-quality file, choosing 320 kbps will only make the MP3 bigger, not better. Pick a bitrate equal to or lower than the source.",
+        a: "No. Converting can keep quality but never add it. If your source is a low-quality file, choosing 320 kbps will only make the MP3 bigger, not better. Pick a bitrate equal to or lower than the source — see the [MP3 bitrate guide](/mp3-bitrate-guide).",
       },
       {
         q: "Why is my file not supported?",
-        a: "The converter relies on your browser's built-in audio decoder. Some codecs (for example certain AC-3, DTS or protected DRM files) cannot be decoded by browsers. Try another browser, or convert the file to WAV with desktop software first.",
+        a: "The converter relies on your browser's built-in audio decoder. Some codecs (for example certain AC-3, DTS or protected DRM files) cannot be decoded by browsers. Try another browser, or try the general [audio converter](/audio-converter), which accepts the widest range of formats.",
       },
     ],
   },
@@ -79,7 +79,7 @@ export const faqPageFaqs: { category: string; items: Faq[] }[] = [
       },
       {
         q: "Can I convert copyrighted music?",
-        a: "Only convert files you own or have permission to use. You are responsible for respecting copyright and the terms of the platforms you obtain media from.",
+        a: "Only convert files you own or have permission to use. You are responsible for respecting copyright and the terms of the platforms you obtain media from. Read our [copyright policy](/copyright-policy).",
       },
     ],
   },

@@ -50,7 +50,7 @@ const siteSchema = [
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/icon.svg`,
+    logo: `${siteConfig.url}/icon.png`,
     ...(siteConfig.owner.email ? { email: siteConfig.owner.email } : {}),
     ...(Object.values(siteConfig.social).some(Boolean) ? { sameAs: Object.values(siteConfig.social).filter(Boolean) } : {}),
   },

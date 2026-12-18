@@ -11,9 +11,9 @@ import { Waveform } from "@/components/illustrations";
 
 const path = "/mp3-bitrate-guide";
 const description =
-  "Learn what MP3 bitrate means, how it affects audio quality and file size, and which bitrate (96, 128, 192, 256 or 320 kbps) is best for music, podcasts and audiobooks.";
+  "What MP3 bitrate means, how it affects quality and file size, and which bitrate (96, 128, 192, 256 or 320 kbps) is best for music, podcasts and audiobooks.";
 
-export const metadata = pageMetadata({ title: "MP3 Bitrate Guide – 128 vs 192 vs 320 kbps Explained", description, path });
+export const metadata = pageMetadata({ title: "MP3 Bitrate Guide – 128 vs 192 vs 320 kbps", description, path });
 
 const rows = [
   { kbps: 96, quality: "Basic", best: "Voice, podcasts, small files", mb: 0.72 },

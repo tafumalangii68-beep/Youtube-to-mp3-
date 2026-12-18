@@ -210,7 +210,7 @@ export function AudioMerger() {
             void merge();
           }}
         >
-          <h3 className="mb-3 font-display text-lg font-bold text-fg">Merge Settings</h3>
+          <h2 className="mb-3 font-display text-lg font-bold text-fg">Merge Settings</h2>
           <div className="space-y-3">
             <div>
               <label htmlFor={`${ids}-gap`} className="field-label">Gap Between Files</label>

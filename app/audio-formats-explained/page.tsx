@@ -11,7 +11,7 @@ const path = "/audio-formats-explained";
 const description =
   "MP3, WAV, M4A, AAC, FLAC, OGG and Opus explained: lossy vs lossless, quality, file size and compatibility, so you can pick the right audio format.";
 
-export const metadata = pageMetadata({ title: "Audio Formats Explained – MP3, WAV, M4A, FLAC & More", description, path });
+export const metadata = pageMetadata({ title: "Audio Formats Explained – MP3, WAV & FLAC", description, path });
 
 const formats = [
   { name: "MP3", type: "Lossy", size: "Small", compat: "Universal", use: "Music libraries, sharing, any device" },

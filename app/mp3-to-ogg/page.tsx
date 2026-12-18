@@ -7,7 +7,7 @@ const path = "/mp3-to-ogg";
 const intro = "Convert MP3 to OGG (Opus) online. Get smaller files with excellent quality for web apps, voice apps and open-source software — free and private.";
 
 export const metadata = pageMetadata({
-  title: "MP3 to OGG Converter – Convert MP3 to OGG Opus Online",
+  title: "MP3 to OGG Converter – Free OGG Opus",
   description: "Convert MP3 (and WAV, M4A, FLAC) to OGG Opus in your browser. Smaller files with great quality, ideal for the web. Free, no upload, no sign-up.",
   path,
 });

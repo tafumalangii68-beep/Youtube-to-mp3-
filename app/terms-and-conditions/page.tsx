@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Terms & Conditions",
-  description: "The terms that apply when you use the YouTube to MP3 website and its free audio conversion tools.",
+  description: "The terms that apply when you use YouTube to MP3 and its free audio tools: acceptable use, copyright responsibilities, liability limits and changes to the terms.",
   path: "/terms-and-conditions",
 });
 

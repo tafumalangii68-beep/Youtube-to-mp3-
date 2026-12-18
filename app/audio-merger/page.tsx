@@ -8,7 +8,7 @@ const path = "/audio-merger";
 const intro = "Join multiple audio files into one MP3, WAV or OGG. Reorder tracks, add gaps between them and download the merged file — free and private.";
 
 export const metadata = pageMetadata({
-  title: "Audio Merger – Combine & Join Audio Files Online",
+  title: "Audio Merger – Join Audio Files Online",
   description: "Merge MP3, WAV, M4A and other audio files into one track online. Reorder files, add silence between them and export MP3, WAV or OGG. Free, no upload.",
   path,
 });

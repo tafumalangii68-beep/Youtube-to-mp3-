@@ -7,7 +7,7 @@ const path = "/audio-converter";
 const intro = "A free online audio converter for MP3 and WAV. Open FLAC, OGG, OPUS, AAC, M4A, WEBM and more, then save as MP3 or uncompressed WAV.";
 
 export const metadata = pageMetadata({
-  title: "Free Audio Converter Online – Convert to MP3 or WAV",
+  title: "Free Audio Converter – MP3, WAV & OGG",
   description: "Free online audio converter. Convert FLAC, OGG, OPUS, AAC, M4A, MP3, WEBM and video files to MP3 or WAV right in your browser — no uploads, no limits.",
   path,
 });

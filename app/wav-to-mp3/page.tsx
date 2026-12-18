@@ -7,7 +7,7 @@ const path = "/wav-to-mp3";
 const intro = "Shrink large WAV recordings into compact, high-quality MP3 files — up to 90% smaller, converted privately in your browser.";
 
 export const metadata = pageMetadata({
-  title: "WAV to MP3 Converter – Compress WAV to MP3 Online",
+  title: "WAV to MP3 Converter – Compress WAV Free",
   description: "Convert WAV to MP3 online for free. Reduce WAV file size by up to 90% with 128–320 kbps MP3 encoding. Private, in-browser conversion with no uploads.",
   path,
 });

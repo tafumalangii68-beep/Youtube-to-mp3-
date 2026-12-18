@@ -2,12 +2,13 @@ import Link from "next/link";
 import { CalendarClock, ChevronRight, CircleHelp, Clock, Mail, MapPin, MessageSquare, Timer } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Contact Us",
+  title: "Contact Us – Support & Feedback",
   description: "Get in touch with the YouTube to MP3 team for questions, feedback, bug reports, partnership requests or copyright notices.",
   path: "/contact",
 });
@@ -168,6 +169,7 @@ export default function Page() {
           </aside>
         </div>
       </div>
+      <RelatedLinks path="/contact" title="Find Answers Faster" />
     </>
   );
 }

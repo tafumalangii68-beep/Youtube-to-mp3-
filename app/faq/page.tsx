@@ -9,7 +9,7 @@ import { faqSchema, pageMetadata } from "@/lib/seo";
 import { HeroImage, SiteImage } from "@/components/SiteImage";
 
 export const metadata = pageMetadata({
-  title: "FAQ – YouTube to MP3 Converter Questions Answered",
+  title: "FAQ – YouTube to MP3 Questions Answered",
   description: "Answers to common questions about our YouTube to MP3 converter: supported formats, MP3 quality, privacy, file size limits, mobile support and copyright.",
   path: "/faq",
 });

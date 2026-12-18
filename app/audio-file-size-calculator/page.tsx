@@ -12,7 +12,7 @@ const path = "/audio-file-size-calculator";
 const description =
   "Estimate the file size of an MP3, AAC, OGG or WAV file from its duration and bitrate. Free audio file size calculator with formula and examples.";
 
-export const metadata = pageMetadata({ title: "Audio File Size Calculator – MP3 & WAV Size Estimator", description, path });
+export const metadata = pageMetadata({ title: "Audio File Size Calculator – MP3 & WAV", description, path });
 
 const faqs = [
   { q: "How big is a 3-minute MP3?", a: "At 128 kbps about 2.7 MiB; at 192 kbps about 4.1 MiB; at 320 kbps about 6.9 MiB." },

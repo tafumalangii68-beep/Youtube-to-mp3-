@@ -7,7 +7,7 @@ const path = "/mp4-to-mp3";
 const intro = "Convert MP4 videos to high-quality MP3 audio online. Fast, free, and easy — and your video never leaves your device.";
 
 export const metadata = pageMetadata({
-  title: "MP4 to MP3 Converter – Extract Audio from Video Free",
+  title: "MP4 to MP3 Converter – Free & Private",
   description: "Extract audio from MP4 videos and save it as MP3 (up to 320 kbps). Free, private MP4 to MP3 converter that runs in your browser — no upload needed.",
   path,
 });

@@ -31,6 +31,13 @@ export default function Page() {
         If you are the owner of a YouTube channel, you can download your uploaded videos from YouTube Studio and then convert
         those files here.
       </p>
+      <h2>Using licensed and free content correctly</h2>
+      <ul>
+        <li><strong>Creative Commons:</strong> follow the license terms — many require attribution, and some forbid commercial use or changes.</li>
+        <li><strong>Royalty-free libraries:</strong> keep a copy of the license or receipt for the tracks you download.</li>
+        <li><strong>Your own recordings:</strong> you can convert them freely, but get permission from other people featured in them before publishing.</li>
+        <li><strong>Music in your videos:</strong> owning a video does not always mean you own its background music — check the music license before reusing the audio.</li>
+      </ul>
       <h2>Reporting a concern</h2>
       <p>
         If you believe any content on this website itself (text, images or code) infringes your copyright, please contact us{" "}

@@ -24,7 +24,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
   if (!post) return {};
-  const meta = pageMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}` });
+  const meta = pageMetadata({ title: post.seoTitle ?? post.title, description: post.description, path: `/blog/${post.slug}`, absoluteTitle: true });
   return {
     ...meta,
     openGraph: { ...meta.openGraph, type: "article", publishedTime: post.date, modifiedTime: post.updated ?? post.date, authors: siteConfig.owner.name ? [siteConfig.owner.name] : undefined },

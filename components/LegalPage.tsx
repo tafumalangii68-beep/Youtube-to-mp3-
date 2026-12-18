@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "./PageHero";
 import { HeroImage } from "./SiteImage";
+import { RelatedLinks } from "./RelatedLinks";
 import type { ImageName } from "@/lib/images";
 import { siteConfig } from "@/lib/site-config";
 
@@ -32,6 +33,7 @@ export function LegalPage({
       <article className="container-site max-w-4xl py-10">
         <div className="card prose-site p-6 sm:p-10 [&>h2:first-child]:mt-0">{children}</div>
       </article>
+      <RelatedLinks path={path} title="Helpful Links" />
     </>
   );
 }

@@ -15,6 +15,8 @@ export type Block =
 export type Post = {
   slug: string;
   title: string;
+  /** Shorter <title> for search results (max ~60 chars). Falls back to title. */
+  seoTitle?: string;
   description: string;
   /** YYYY-MM-DD */
   date: string;
@@ -30,8 +32,9 @@ export const posts: Post[] = [
   {
     slug: "what-is-the-speed-of-voice",
     title: "What Is the Speed of Voice? Speed of Sound & Speaking Rate Explained",
+    seoTitle: "Speed of Voice: Speed of Sound & Speaking Rate",
     description:
-      "How fast does your voice travel through air, water and solids — and how fast do people talk? The speed of sound, speaking rates in words per minute, and what it means for audio files.",
+      "How fast does your voice travel through air and water, and how fast do people talk? The speed of sound, speaking rates in wpm, and what it means for audio files.",
     date: "2026-12-18",
     category: "Audio Science",
     icon: "waves",
@@ -73,6 +76,7 @@ export const posts: Post[] = [
   {
     slug: "convert-your-own-youtube-videos-to-mp3",
     title: "How to Convert Your Own YouTube Videos to MP3 (Step-by-Step)",
+    seoTitle: "How to Convert Your Own YouTube Videos to MP3",
     description:
       "A simple, legal way for creators to turn their uploaded YouTube videos into MP3 audio using YouTube Studio and a free browser-based converter.",
     date: "2026-12-18",
@@ -120,6 +124,7 @@ export const posts: Post[] = [
   {
     slug: "128-vs-320-kbps-mp3",
     title: "128 vs 320 kbps MP3: Can You Really Hear the Difference?",
+    seoTitle: "128 vs 320 kbps MP3: Can You Hear the Difference?",
     description:
       "What MP3 bitrate actually changes, when 128 kbps is enough, when 320 kbps is worth it, and how to pick the right setting for music and speech.",
     date: "2026-12-18",
@@ -165,6 +170,7 @@ export const posts: Post[] = [
   {
     slug: "convert-iphone-voice-memos-to-mp3",
     title: "How to Convert iPhone Voice Memos to MP3",
+    seoTitle: "How to Convert iPhone Voice Memos to MP3 (Free)",
     description:
       "Voice Memos are saved as M4A files. Here’s how to export them from your iPhone or Mac and convert them to MP3 for free, without installing an app.",
     date: "2026-12-18",

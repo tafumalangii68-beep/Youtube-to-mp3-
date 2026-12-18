@@ -7,7 +7,7 @@ const path = "/m4a-to-mp3";
 const intro = "Convert M4A files from iPhone Voice Memos, iTunes or GarageBand into universally compatible MP3 audio — free and private.";
 
 export const metadata = pageMetadata({
-  title: "M4A to MP3 Converter – Convert Apple Audio to MP3",
+  title: "M4A to MP3 Converter – Free & Private",
   description: "Convert M4A and AAC files (iPhone Voice Memos, iTunes, GarageBand) to MP3 for free. Choose 96–320 kbps. Runs in your browser with no file uploads.",
   path,
 });

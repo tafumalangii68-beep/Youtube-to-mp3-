@@ -281,7 +281,7 @@ export function Converter({
                 void convert();
               }}
             >
-              <h3 className="mb-3 font-display text-lg font-bold text-fg">Conversion Settings</h3>
+              <h2 className="mb-3 font-display text-lg font-bold text-fg">Conversion Settings</h2>
               <div className="space-y-3">
                 <div>
                   <label htmlFor={`${ids}-format`} className="field-label">

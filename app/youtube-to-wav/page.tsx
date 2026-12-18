@@ -7,7 +7,7 @@ const path = "/youtube-to-wav";
 const intro = "Convert your own YouTube videos to lossless WAV audio. Download the original from YouTube Studio, drop it here and get uncompressed WAV for editing.";
 
 export const metadata = pageMetadata({
-  title: "YouTube to WAV Converter – Lossless Audio from Your Videos",
+  title: "YouTube to WAV Converter – Lossless Audio",
   description: "Turn your own YouTube videos into uncompressed WAV audio for editing in a DAW or video editor. Free, private, in-browser — no upload, no software.",
   path,
 });

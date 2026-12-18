@@ -27,6 +27,11 @@ export const related: Record<string, string[]> = {
   "/faq": ["/", "/mp4-to-mp3", "/audio-compressor", "/mp3-bitrate-guide"],
   "/blog": ["/", "/audio-compressor", "/audio-merger", "/mp3-to-ogg"],
   "/about": ["/", "/audio-converter", "/blog", "/contact"],
+  "/contact": ["/faq", "/", "/audio-converter", "/blog"],
+  "/privacy-policy": ["/", "/audio-converter", "/faq", "/contact"],
+  "/terms-and-conditions": ["/copyright-policy", "/privacy-policy", "/faq", "/"],
+  "/copyright-policy": ["/blog/convert-your-own-youtube-videos-to-mp3", "/youtube-to-wav", "/terms-and-conditions", "/contact"],
+  "/disclaimer": ["/about", "/privacy-policy", "/terms-and-conditions", "/"],
 };
 
 const byHref = new Map(searchIndex.filter((i) => i.type !== "FAQ").map((i) => [i.href, i]));

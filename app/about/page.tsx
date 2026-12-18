@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site-config";
 import { HeroImage } from "@/components/SiteImage";
 
 export const metadata = pageMetadata({
-  title: "About Us",
+  title: "About Us – Free, Private Audio Tools",
   description: "Learn about YouTube to MP3 and our mission to provide simple, private and free browser-based audio tools for everyone.",
   path: "/about",
 });

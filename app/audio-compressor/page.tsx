@@ -7,7 +7,7 @@ const path = "/audio-compressor";
 const intro = "Reduce audio file size online for free. Shrink MP3, WAV, M4A and other files with a lower bitrate or mono output — perfect for email, WhatsApp and uploads.";
 
 export const metadata = pageMetadata({
-  title: "Audio Compressor – Reduce MP3 & Audio File Size Online",
+  title: "Audio Compressor – Reduce MP3 File Size",
   description: "Free online audio compressor. Make MP3, WAV, M4A and FLAC files smaller by lowering the bitrate or converting to mono. Private, in-browser, no upload.",
   path,
 });

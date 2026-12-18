@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/images/og-image.jpg"] },
   formatDetection: { telephone: false },
+  // Google Search Console ownership verification
+  verification: { google: "dt8BQQVYf9Lv_OjEcg7q2S14jxfuyDdHHHFue08kzcA" },
 };
 
 export const viewport: Viewport = {

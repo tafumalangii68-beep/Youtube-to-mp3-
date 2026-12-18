@@ -7,6 +7,16 @@ import { useEffect, useState } from "react";
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
+  // Hide while the footer is on screen — the footer has its own back-to-top button.
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting));
+    io.observe(footer);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -23,6 +33,7 @@ export function ScrollToTop() {
     };
   }, []);
 
+  const shown = visible && !footerVisible;
   const r = 22;
   const c = 2 * Math.PI * r;
 
@@ -31,14 +42,14 @@ export function ScrollToTop() {
       type="button"
       aria-label="Scroll to top"
       title="Back to top"
-      tabIndex={visible ? 0 : -1}
-      aria-hidden={!visible}
+      tabIndex={shown ? 0 : -1}
+      aria-hidden={!shown}
       onClick={() => {
         const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
       }}
       className={`fixed right-4 bottom-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-gradient-to-b from-terra to-ember text-white shadow-cta transition-all duration-300 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember sm:right-6 sm:bottom-6 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
       }`}
     >
       {/* Reading-progress ring */}

@@ -31,9 +31,9 @@ export function hasConsent(category: ConsentCategory) {
   return readConsent()?.[category] === true;
 }
 
-export function CookieSettingsButton() {
+export function CookieSettingsButton({ className = "hover:text-terra" }: { className?: string }) {
   return (
-    <button type="button" className="hover:text-terra" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
       Cookie Settings
     </button>
   );

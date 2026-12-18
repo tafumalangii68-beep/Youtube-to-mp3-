@@ -24,9 +24,9 @@ export function socialLinks() {
  * link as soon as its URL is filled in `siteConfig.social`.
  */
 export function SocialIcons() {
-  const cls = "grid h-8 w-8 place-items-center rounded-full bg-white/10 text-white/80 transition";
+  const cls = "grid h-8 w-8 place-items-center rounded-full bg-white/[0.08] text-[#D6C2B9] ring-1 ring-white/10 transition duration-200";
   return (
-    <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Follow us">
+    <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Follow us">
       {(Object.keys(icons) as Network[]).map((key) => {
         const { label, svg } = icons[key];
         const url = siteConfig.social[key];
@@ -44,7 +44,7 @@ export function SocialIcons() {
                 rel="noopener noreferrer me"
                 aria-label={`${siteConfig.name} on ${label}`}
                 title={label}
-                className={`${cls} hover:-translate-y-0.5 hover:bg-terra hover:text-white`}
+                className={`${cls} hover:-translate-y-0.5 hover:bg-[#E77A35] hover:text-white hover:ring-[#E77A35]`}
               >
                 {glyph}
               </a>

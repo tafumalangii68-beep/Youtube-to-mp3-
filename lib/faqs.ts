@@ -34,15 +34,29 @@ export const homeFaqs: Faq[] = [
     q: "Will my MP3 have a watermark or audio ads?",
     a: "No. Your MP3 contains only your audio — no watermarks, no inserted ads and no added silence.",
   },
+  {
+    q: "What is YTMP3?",
+    a: "YTMP3 is a free YT to MP3 converter that works in your browser. It converts video and audio files from your own device — such as videos you uploaded to YouTube — into MP3, [WAV](/youtube-to-wav) or [OGG](/mp3-to-ogg). It does not download videos from YouTube.",
+  },
+  {
+    q: "Can I play the converted MP3 on an MP3 player or in my car?",
+    a: "Yes. MP3 is the most compatible audio format, so your files play on MP3 players, car stereos (via USB), phones, smart speakers and computers. You can also preview each file in our built-in online player before downloading.",
+  },
+  {
+    q: "Can I convert YouTube to MP3 in 320 kbps?",
+    a: "Yes. Choose 320 kbps for the best MP3 quality, or a lower bitrate for smaller files. 320 kbps only sounds better if your source file is high quality — see the [MP3 bitrate guide](/mp3-bitrate-guide).",
+  },
 ];
 
 export const faqPageFaqs: { category: string; items: Faq[] }[] = [
   {
     category: "General",
     items: [
+      homeFaqs[8],
       homeFaqs[0],
       homeFaqs[1],
       homeFaqs[7],
+      homeFaqs[9],
       {
         q: "Do I need to install any software?",
         a: "No. The converter runs in any modern browser such as Chrome, Edge, Firefox or Safari. There is nothing to install and no account to create.",
@@ -58,6 +72,7 @@ export const faqPageFaqs: { category: string; items: Faq[] }[] = [
     items: [
       homeFaqs[2],
       homeFaqs[3],
+      homeFaqs[10],
       {
         q: "Will converting to MP3 improve the audio quality?",
         a: "No. Converting can keep quality but never add it. If your source is a low-quality file, choosing 320 kbps will only make the MP3 bigger, not better. Pick a bitrate equal to or lower than the source — see the [MP3 bitrate guide](/mp3-bitrate-guide).",

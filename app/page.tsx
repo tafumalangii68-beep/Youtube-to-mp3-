@@ -13,6 +13,10 @@ import {
   QualitySection,
   TipsAndLegalSection,
   WhatIsSection,
+  YtmpIntroSection,
+  PlayerSection,
+  YtmpFormatsSection,
+  FreeNoWatermarkSection,
 } from "@/components/HomeContent";
 import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
@@ -22,10 +26,10 @@ import { homeFaqs } from "@/lib/faqs";
 import { faqSchema, pageMetadata, webAppSchema } from "@/lib/seo";
 
 const description =
-  "Free YouTube to MP3 converter for your own files: a fast, private, free MP3 converter that turns MP4, WAV, M4A and more into MP3 up to 320 kbps — no sign-up.";
+  "Free YTMP3 converter: turn your own videos and audio into MP3 up to 320 kbps, WAV or OGG. A fast YT to MP3 converter with no watermark and no sign-up.";
 
 export const metadata = pageMetadata({
-  title: "YouTube to MP3 Converter – Free Online MP3 Converter",
+  title: "YTMP3 Converter – YouTube to MP3 Converter (320 kbps, Free)",
   description,
   path: "/",
   absoluteTitle: true,
@@ -59,7 +63,7 @@ export default function HomePage() {
         <div className="container-site relative flex min-h-[340px] items-center pt-10 md:min-h-[460px] md:pt-14 lg:min-h-[500px]">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-terra px-3 py-1 text-xs font-semibold shadow-cta">
-              <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> Free Online Audio Converter
+              <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" /> YTMP3 · Free Online Audio Converter
             </p>
             <h1 className="mt-4 font-display text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
               YouTube to MP3 Converter
@@ -89,11 +93,14 @@ export default function HomePage() {
       </section>
 
       <Benefits />
+      <YtmpIntroSection />
       <WhatIsSection />
       <ToolsGrid />
       <HowItWorks />
       <OwnVideosSection />
+      <PlayerSection />
       <FormatsSection />
+      <YtmpFormatsSection />
       <QualitySection />
 
       {/* Why choose */}
@@ -128,6 +135,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FreeNoWatermarkSection />
       <FeaturesSection />
       <AudienceSection />
       <TipsAndLegalSection />

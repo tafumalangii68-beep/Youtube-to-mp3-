@@ -1,6 +1,10 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  Car,
+  Laptop,
+  Music,
+  Smartphone,
   AudioLines,
   BookOpen,
   Check,
@@ -16,6 +20,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SiteImage } from "./SiteImage";
+import { siteConfig } from "@/lib/site-config";
 import type { ImageName } from "@/lib/images";
 import { SectionHeading } from "./sections";
 
@@ -164,7 +169,7 @@ export function QualitySection() {
     <section className="container-site py-12">
       <div className="card grid gap-8 p-6 sm:p-8 md:grid-cols-[1fr_1.2fr]">
         <div>
-          <h2 className="section-title">Choose the Right MP3 Quality</h2>
+          <h2 className="section-title">YouTube to MP3 in 320 kbps – Choose the Right Quality</h2>
           <p className="mt-4 text-[15px] leading-7 text-muted">
             Bitrate decides how much detail your MP3 keeps — and how big the file is. For music, choose{" "}
             <strong className="text-fg">256 or 320 kbps</strong>. For podcasts, lectures and voice notes,{" "}
@@ -352,6 +357,188 @@ export function TipsAndLegalSection() {
             </Link>
           </p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- YTMP3 converter intro (keywords: ytmp3 converter, yt to mp3, yt mp3 converter) ---------- */
+export function YtmpIntroSection() {
+  const points = [
+    { title: "YT to MP3 in seconds", text: "Drop a video from your own channel or device and get an MP3 almost instantly." },
+    { title: "Up to 320 kbps", text: "Pick 320, 256, 192, 128 or 64 kbps — from studio quality to tiny voice files." },
+    { title: "Runs in your browser", text: "No app, no extension, no upload. Works on Windows, Mac, Android and iPhone." },
+  ];
+  return (
+    <section className="container-site py-12">
+      <div className="card overflow-hidden">
+        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="text-xs font-bold tracking-widest text-ember uppercase">YTMP3 Converter</p>
+            <h2 className="section-title mt-2">YTMP3 – A Fast and Free YT to MP3 Converter</h2>
+            <div className="mt-4 space-y-4 text-[15px] leading-7 text-muted">
+              <p>
+                <strong className="text-fg">YTMP3 Converter</strong> is a simple <strong className="text-fg">YT to MP3 converter</strong>{" "}
+                for the video and audio files on your device. Use it to turn your own YouTube uploads, screen recordings,
+                lectures or phone videos into clean MP3 audio you can play anywhere.
+              </p>
+              <p>
+                Unlike many “YouTube MP3” sites, YTMP3 never asks you to paste a link and never downloads videos from YouTube.
+                Everything happens on your own computer or phone, so your files stay private and you stay within YouTube’s rules.
+                Creators can get their original video from YouTube Studio —{" "}
+                <Link href="/blog/convert-your-own-youtube-videos-to-mp3" className="font-semibold text-ember hover:underline">
+                  here’s how
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+          <ul className="grid gap-3 self-center">
+            {points.map((p, i) => (
+              <li key={p.title} className="flex gap-4 rounded-xl bg-accent-soft p-4">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-to-b from-terra to-ember font-display font-bold text-white">
+                  {i + 1}
+                </span>
+                <span>
+                  <h3 className="font-display font-bold text-fg">{p.title}</h3>
+                  <p className="mt-0.5 text-sm leading-6 text-muted">{p.text}</p>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- YouTube to MP3 player (keywords: ytmp3 player converter, youtube to mp3 player online free) ---------- */
+const devices: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Smartphone, title: "Phones", text: "Android and iPhone play MP3 in any music or file app." },
+  { icon: Car, title: "Car stereos", text: "Copy MP3s to a USB stick — virtually every car stereo reads them." },
+  { icon: Headphones, title: "MP3 players", text: "Classic MP3 players, smartwatches and Bluetooth speakers." },
+  { icon: Laptop, title: "Computers", text: "Windows Media Player, VLC, iTunes and every web browser." },
+];
+
+export function PlayerSection() {
+  return (
+    <section className="container-site py-12">
+      <SectionHeading
+        title="YouTube to MP3 Player Converter"
+        subtitle="Convert your videos into MP3 files that play on any MP3 player — and listen to them right here before you download."
+      />
+      <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="card p-6 sm:p-8">
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-b from-terra to-ember text-white">
+              <Music className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="font-display text-xl font-bold text-fg">Built-in online MP3 player</h3>
+          </div>
+          <p className="mt-4 text-[15px] leading-7 text-muted">
+            Every file you convert opens in our free online player. Press play, scrub through the waveform and check the sound
+            before you save it — no extra app needed. It is the quickest way to make sure your YouTube to MP3 conversion sounds
+            exactly right.
+          </p>
+          <ul className="mt-4 space-y-2 text-sm text-fg">
+            {["Play and pause with one click", "Waveform you can click to jump to any moment", "Shows bitrate, file size and length"].map((t) => (
+              <li key={t} className="flex items-start gap-2">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-ember" strokeWidth={3} aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {devices.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="card flex gap-4 p-5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-ember">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <h3 className="font-display font-bold text-fg">{title}</h3>
+                <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="mt-5 text-center text-sm text-muted">
+        Short on space? Shrink files for small MP3 players with the{" "}
+        <Link href="/audio-compressor" className="font-semibold text-ember hover:underline">
+          audio compressor
+        </Link>
+        .
+      </p>
+    </section>
+  );
+}
+
+/* ---------- YTMP3 formats (keywords: ytmp3 youtube to wav, ytmp3 ogg, youtube convert mp4 to mp3) ---------- */
+const ytmpFormats = [
+  { href: "/youtube-to-wav", title: "YouTube to WAV", text: "Lossless WAV audio from your own videos — perfect for editing.", badge: "Lossless" },
+  { href: "/mp4-to-mp3", title: "MP4 to MP3", text: "Pull the soundtrack out of any MP4 video file in seconds.", badge: "Video" },
+  { href: "/mp3-to-ogg", title: "MP3 to OGG", text: "Smaller OGG Opus files with great quality for the web.", badge: "Small" },
+  { href: "/m4a-to-mp3", title: "M4A to MP3", text: "Turn iPhone voice memos and Apple audio into MP3.", badge: "Apple" },
+];
+
+export function YtmpFormatsSection() {
+  return (
+    <section className="container-site py-12">
+      <SectionHeading title="More Than YouTube to MP3: WAV, OGG & MP4" subtitle="YTMP3 also converts to other formats when MP3 isn’t the right fit." />
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {ytmpFormats.map((f) => (
+          <li key={f.href}>
+            <Link href={f.href} className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-terra">
+              <span className="w-fit rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-ember">{f.badge}</span>
+              <h3 className="mt-3 font-display text-lg font-bold text-fg group-hover:text-ember">{f.title}</h3>
+              <p className="mt-1 flex-1 text-sm leading-6 text-muted">{f.text}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-ember">
+                Open tool <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" aria-hidden="true" />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- Free, no watermark (keywords: ytmp3 no watermark, youtube to mp3 free online, youtube to audio) ---------- */
+export function FreeNoWatermarkSection() {
+  const rows = [
+    ["Price", "100% free — every tool, every time"],
+    ["Watermark", "None. Your MP3 contains only your audio"],
+    ["Sign-up", "Not needed — just open the page and convert"],
+    ["Limits", `No daily limit; files up to ${siteConfig.maxFileSizeMB} MB`],
+    ["Privacy", "Files never leave your device"],
+    ["Output", "MP3 (32–320 kbps), WAV or OGG audio"],
+  ];
+  return (
+    <section className="container-site py-12">
+      <div className="grid items-center gap-8 rounded-3xl bg-gradient-to-br from-peach to-beige p-6 sm:p-10 lg:grid-cols-[1fr_1.1fr] dark:from-accent-soft dark:to-surface">
+        <div>
+          <h2 className="section-title">Free YouTube to MP3 Online – No Watermark, No Sign-up</h2>
+          <p className="mt-4 text-[15px] leading-7 text-muted">
+            Looking for a YouTube to audio converter that is genuinely free? YTMP3 has no hidden fees, no watermark, no audio ads
+            inserted into your file and no account to create. Convert the sound from your videos to MP3 as often as you like.
+          </p>
+          <p className="mt-3 text-sm text-muted">
+            Questions? See the{" "}
+            <Link href="/faq" className="font-semibold text-ember hover:underline">
+              YTMP3 FAQ
+            </Link>
+            .
+          </p>
+        </div>
+        <dl className="card divide-y divide-line overflow-hidden">
+          {rows.map(([k, v]) => (
+            <div key={k} className="flex items-start justify-between gap-4 px-5 py-3 text-sm">
+              <dt className="font-semibold text-fg">{k}</dt>
+              <dd className="text-right text-muted">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

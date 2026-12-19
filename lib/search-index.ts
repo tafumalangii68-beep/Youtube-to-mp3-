@@ -12,7 +12,7 @@ export type SearchItem = {
 };
 
 const pages: SearchItem[] = [
-  { type: "Tool", title: "YouTube to MP3 Converter", href: "/", description: "Convert your own video and audio files to high-quality MP3 in your browser.", keywords: "home free mp3 converter online youtube mp3 converter convert youtube to mp3 video audio file" },
+  { type: "Tool", title: "YouTube to MP3 Converter", href: "/", description: "Convert your own video and audio files to high-quality MP3 in your browser.", keywords: "home ytmp3 yt to mp3 yt mp3 converter free mp3 converter online youtube mp3 converter convert youtube to mp3 player 320 kbps video audio file" },
   { type: "Tool", title: "YouTube to WAV", href: "/youtube-to-wav", description: "Convert your own YouTube videos to lossless WAV audio.", keywords: "wav lossless youtube studio video uncompressed" },
   { type: "Tool", title: "MP3 to OGG", href: "/mp3-to-ogg", description: "Convert MP3 to OGG (Opus) for smaller files.", keywords: "ogg opus vorbis convert" },
   { type: "Tool", title: "Audio Compressor", href: "/audio-compressor", description: "Reduce audio file size with lower bitrate or mono.", keywords: "compress reduce size smaller shrink mono whatsapp email" },

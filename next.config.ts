@@ -12,11 +12,11 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Send the old Vercel address to the real domain so search engines see one site.
-      // (www → non-www is handled in Vercel → Settings → Domains, not here, to avoid redirect loops.)
+      // (ytmp3converter.com → www is handled in Vercel → Settings → Domains.)
       {
         source: "/:path*",
         has: [{ type: "host", value: "youtube-to-mp3-mu.vercel.app" }],
-        destination: "https://ytmp3converter.com/:path*",
+        destination: "https://www.ytmp3converter.com/:path*",
         permanent: true,
       },
     ];

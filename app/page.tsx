@@ -17,6 +17,7 @@ import {
   PlayerSection,
   YtmpFormatsSection,
   FreeNoWatermarkSection,
+  KeywordGuideSection,
 } from "@/components/HomeContent";
 import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
@@ -102,6 +103,7 @@ export default function HomePage() {
       <FormatsSection />
       <YtmpFormatsSection />
       <QualitySection />
+      <KeywordGuideSection />
 
       {/* Why choose */}
       <section className="container-site py-12">

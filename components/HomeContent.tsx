@@ -543,3 +543,100 @@ export function FreeNoWatermarkSection() {
     </section>
   );
 }
+
+/* ---------- Ranking-keyword guide (from Search Console queries) ---------- */
+const keywordBlocks: { title: string; body: React.ReactNode }[] = [
+  {
+    title: "YTMP3 Player Converter – Convert and Play in One Place",
+    body: (
+      <>
+        YTMP3 is a <strong className="text-fg">YouTube to MP3 player converter</strong>: convert your file, then play the MP3
+        right away in the built-in YTMP3 player. Preview the sound, jump through the waveform and download only when it sounds
+        right. It works the same for <strong className="text-fg">YTMP3 player MP3</strong> and MP4 files — drop in an MP4 video
+        and the player opens the extracted audio.
+      </>
+    ),
+  },
+  {
+    title: "YouTube to MP3 in 320 kbps, 128 kbps or 64 kbps",
+    body: (
+      <>
+        Choose <strong className="text-fg">YTMP3 320 kbps</strong> for the highest MP3 quality, 192–256 kbps for everyday
+        music, <strong className="text-fg">YouTube to MP3 128 kbps</strong> for smaller files, or 64 and 32 kbps for speech and
+        podcasts. Not sure which to pick? Read the{" "}
+        <Link href="/mp3-bitrate-guide" className="font-semibold text-ember hover:underline">
+          MP3 bitrate guide
+        </Link>
+        .
+      </>
+    ),
+  },
+  {
+    title: "YT to MP3 Converter for Music, Lectures and Long Videos",
+    body: (
+      <>
+        Use the <strong className="text-fg">YT to MP3 converter</strong> for your own music videos, lectures, interviews and
+        podcasts. Longer recordings work too, as long as the file is under {siteConfig.maxFileSizeMB} MB — for very long videos a
+        computer with plenty of memory converts most reliably.
+      </>
+    ),
+  },
+  {
+    title: "YouTube to MP3 Converter or WAV – Your Choice",
+    body: (
+      <>
+        Need lossless audio instead? Switch the output to WAV, or use the dedicated{" "}
+        <Link href="/youtube-to-wav" className="font-semibold text-ember hover:underline">
+          YouTube to WAV converter
+        </Link>
+        . Turn a <strong className="text-fg">YouTube video to audio</strong> in MP3, WAV or{" "}
+        <Link href="/mp3-to-ogg" className="font-semibold text-ember hover:underline">
+          OGG
+        </Link>{" "}
+        — whatever your player or editor needs.
+      </>
+    ),
+  },
+  {
+    title: "Free YouTube MP3 Converter – No Ads in Your Files",
+    body: (
+      <>
+        This <strong className="text-fg">YouTube to MP3 converter is free</strong> with no sign-up. YTMP3 never adds ads,
+        jingles or watermarks to your audio — the MP3 you download contains only your sound. Convert as many files as you like
+        on any phone, tablet or computer.
+      </>
+    ),
+  },
+  {
+    title: "How YTMP3 Works With YouTube",
+    body: (
+      <>
+        YTMP3 converts files that are already on your device, so it does not download videos from YouTube links. If it’s your
+        own video, download the original from YouTube Studio first —{" "}
+        <Link href="/blog/convert-your-own-youtube-videos-to-mp3" className="font-semibold text-ember hover:underline">
+          see the step-by-step guide
+        </Link>{" "}
+        — then convert it here to MP3.
+      </>
+    ),
+  },
+];
+
+export function KeywordGuideSection() {
+  return (
+    <section className="container-site py-12">
+      <SectionHeading
+        title="YTMP3 – YouTube to MP3 Converter Online Free"
+        subtitle="Everything the YTMP3 converter can do, from 320 kbps MP3 to the built-in MP3 player."
+      />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {keywordBlocks.map((b) => (
+          <article key={b.title} className="card p-6">
+            <h3 className="font-display text-lg font-bold text-fg">{b.title}</h3>
+            <p className="mt-2 text-sm leading-7 text-muted">{b.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

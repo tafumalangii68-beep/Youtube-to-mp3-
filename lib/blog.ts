@@ -71,6 +71,7 @@ export const posts: Post[] = [
         "**10 minutes as CD-quality WAV** = about 106 MB",
       ] },
       { type: "p", text: "Because voices sit in a fairly narrow frequency range, **64–96 kbps** is usually plenty for speech. Shrink voice recordings with the [audio compressor](/audio-compressor), and see the [MP3 bitrate guide](/mp3-bitrate-guide) for music settings." },
+      { type: "p", text: "Just as every voice has its own pitch, every body has its own natural shape. If you enjoy simple online tools like this one, you can find out your body type in seconds with the free [Body Type Calculator](https://bodytypecalculator.pro/)." },
     ],
   },
   {

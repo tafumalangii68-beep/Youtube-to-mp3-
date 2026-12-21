@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // Google Search Console ownership verification
   verification: { google: "dt8BQQVYf9Lv_OjEcg7q2S14jxfuyDdHHHFue08kzcA" },
+  // Google AdSense site ownership (ads.txt is in /public)
+  other: { "google-adsense-account": "ca-pub-6929201808607738" },
 };
 
 export const viewport: Viewport = {
